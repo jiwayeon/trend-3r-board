@@ -18,7 +18,8 @@
   if (tab) { try { sessionStorage.setItem('t3r_tab', tab); } catch (e) {} }
   var f = document.createElement('iframe');
   f.id = 'frame';
-  f.src = './index.html';
+  var cb = p.get('cb');
+  f.src = './index.html' + (cb ? '?cb=' + cb : '');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   f.addEventListener('load', function () {
