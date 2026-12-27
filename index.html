@@ -224,7 +224,7 @@
   .field.full { grid-column: 1 / -1; }
   .field label, .flabel { font-size: 12px; color: var(--quiet); font-weight: 600; }
   .lab-sub { font-weight: 500; color: var(--faint); font-size: 10.5px; margin-left: 3px; }
-  input[type="text"], input[type="number"], select, textarea {
+  input[type="text"], input[type="number"], input[type="password"], select, textarea {
     appearance: none;
     -webkit-appearance: none;
     width: 100%;
@@ -504,6 +504,74 @@
   .nav-badge { position: absolute; top: -5px; right: -12px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--bad); color: #fff; font-size: 9.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
   .nav-badge[hidden] { display: none; }
 
+  /* ---------- cloud sync bar ---------- */
+  .sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 10px; }
+  .sync-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--fill); color: var(--quiet); }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .sync-badge.saving { background: var(--accent-soft); color: var(--accent); }
+  .sync-badge.saving .sync-dot { animation: pulseDot .9s ease-in-out infinite; }
+  .sync-badge.offline { background: var(--warn-bg); color: var(--warn); }
+  .sync-badge.locked { background: var(--fill); color: var(--quiet); }
+  .sync-badge.error { background: var(--bad-bg); color: var(--bad); }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  .sync-now { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; padding: 6px 8px; border-radius: 8px; white-space: nowrap; }
+  .sync-now:active { transform: scale(.95); }
+  .cloud-box { background: var(--fill); border-radius: var(--r-in); padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .cloud-box .btn { align-self: flex-start; }
+
+  /* ---------- passcode lock screen ---------- */
+  body.lock-on { overflow: hidden; }
+  .lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(90% 110% at 100% 0%, rgba(45, 212, 191, .30) 0%, rgba(45, 212, 191, 0) 55%),
+      radial-gradient(80% 100% at 0% 100%, rgba(99, 102, 241, .32) 0%, rgba(99, 102, 241, 0) 60%),
+      linear-gradient(150deg, #0A1324 0%, #0F1E3A 55%, #0B2A30 100%);
+    overflow-y: auto;
+  }
+  .lock-screen[hidden] { display: none; }
+  .lock-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 26px;
+    padding: 26px 22px 20px;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    animation: lockIn .32s cubic-bezier(.2, .7, .2, 1);
+  }
+  @keyframes lockIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  .lock-logo { width: 60px; height: 60px; border-radius: 17px; overflow: hidden; box-shadow: 0 12px 26px -10px rgba(16, 185, 129, .65); }
+  .lock-logo svg { display: block; width: 100%; height: 100%; }
+  .lock-card h2 { margin: 4px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+  .lock-sub { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+  .lock-sub strong { color: var(--text); }
+  .lock-card form { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; text-align: left; }
+  .lock-label { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  .lock-input-row { position: relative; }
+  .lock-input-row input { min-height: 52px; font-size: 18px; font-weight: 700; letter-spacing: .04em; padding-right: 48px; }
+  .lock-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .lock-eye svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lock-msg { font-size: 12px; font-weight: 600; line-height: 1.45; }
+  .lock-msg.err { color: var(--bad); }
+  .lock-msg.ok { color: var(--ok); }
+  .lock-msg:empty { display: none; }
+  .lock-btn { width: 100%; min-height: 50px; font-size: 15px; margin-top: 2px; }
+  .lock-offline { border: 0; background: transparent; color: var(--quiet); font: inherit; font-size: 11.5px; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 8px 6px 2px; }
+  .lock-foot { margin: 2px 0 0; font-size: 10.5px; color: var(--faint); line-height: 1.55; }
+
   /* ---------- toast ---------- */
   #toast { position: fixed; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); background: #0E1A31; color: #fff; font-size: 12.5px; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .5); opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease; z-index: 40; max-width: calc(100% - 32px); text-align: center; line-height: 1.4; }
   html[data-theme="dark"] #toast { background: #F2F5FA; color: #0B1220; }
@@ -611,6 +679,11 @@
       </button>
     </div>
   </header>
+
+  <div class="sync-bar">
+    <span class="sync-badge locked" id="sync-badge" role="status" aria-live="polite"><i class="sync-dot"></i><span id="sync-text">잠금</span></span>
+    <button type="button" class="sync-now" id="btn-sync-now">지금 동기화</button>
+  </div>
 
   <!-- ================= TAB 1: 계산기 ================= -->
   <section class="panel active" id="panel-calc" aria-label="계산기">
@@ -1194,8 +1267,15 @@
     </div>
 
     <div class="card">
-      <h2 class="card-title">데이터 백업 · 복원 <span class="meta" id="backup-meta">거래 0 · 포지션 0</span></h2>
-      <p class="hint-text">모든 데이터는 서버가 아니라 <strong>이 기기 브라우저(localStorage)</strong>에만 저장됩니다. 기기를 바꾸기 전에 JSON으로 백업하세요. 계산기 설정 · 체크리스트 · 매매일지 · 보유 포지션 · 테마 · 시뮬레이터 값이 모두 담깁니다.</p>
+      <h2 class="card-title">클라우드 동기화 · 백업 <span class="meta" id="backup-meta">거래 0 · 포지션 0</span></h2>
+      <div class="cloud-box">
+        <div class="row-between">
+          <span class="hint-text" id="cloud-status-text">잠금 상태 · 가족 암호를 입력하면 클라우드와 동기화됩니다</span>
+          <button type="button" class="btn ghost sm" id="btn-cloud-logout">동기화 잠금 / 로그아웃</button>
+        </div>
+        <span class="hint-text">로컬 데이터를 바꾸면 <strong>1초 뒤 자동으로 저장</strong>되고, 탭 전환 · 화면 복귀 · <strong>지금 동기화</strong> 때 최신 상태를 불러옵니다.</span>
+      </div>
+      <p class="hint-text">기기에는 localStorage에도 함께 저장됩니다. 가족 암호(<code>t3r_cloud_pass</code>)와 테마(<code>t3r_theme</code>)는 클라우드에 올리지 않고, 가족 암호는 JSON 백업에도 포함되지 않습니다. 기기 변경 시 JSON 백업도 함께 써 주세요. 계산기 설정 · 체크리스트 · 매매일지 · 보유 포지션 · 테마 · 시뮬레이터 값이 담깁니다.</p>
       <div class="btn-row">
         <button type="button" class="btn primary" id="btn-export-json">JSON 백업 저장</button>
         <label class="btn ghost" style="cursor:pointer;">
@@ -1211,12 +1291,12 @@
       <div class="kv-list">
         <div class="kv"><div class="k">배포 주소</div><div class="v"><a href="https://jiwayeon.github.io/trend-3r-board/" target="_blank" rel="noopener">jiwayeon.github.io/trend-3r-board</a></div></div>
         <div class="kv"><div class="k">소스 저장소</div><div class="v"><a href="https://github.com/jiwayeon/trend-3r-board" target="_blank" rel="noopener">github.com/jiwayeon/trend-3r-board</a></div></div>
-        <div class="kv"><div class="k">버전</div><div class="v">v2.0 · 2026-12-27 업데이트 — 계산기 · 포지션 · 체크 · 일지 · 원칙 + PWA 홈 화면 아이콘</div></div>
+        <div class="kv"><div class="k">버전</div><div class="v">v2.1 · 2026-12-27 업데이트 — 계산기 · 포지션 · 체크 · 일지 · 원칙 + PWA 홈 화면 아이콘 + 가족 암호 잠금 · Supabase 클라우드 동기화</div></div>
         <div class="kv"><div class="k">홈 화면에 추가</div><div class="v">아이폰 사파리에서 <strong>공유 → 홈 화면에 추가</strong>를 누르면 “3R 매매 보드” 앱 아이콘으로 전체 화면 실행됩니다.</div></div>
       </div>
     </div>
 
-    <p class="footer-note p-full">3R 추세 매매 보드 v2.0 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
+    <p class="footer-note p-full">3R 추세 매매 보드 v2.1 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
   </section>
 </div>
 
@@ -1250,6 +1330,41 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<div class="lock-screen" id="lock-screen" hidden>
+  <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+    <div class="lock-logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <defs>
+          <linearGradient id="lg-lock" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0A1120"/><stop offset=".6" stop-color="#12243E"/><stop offset="1" stop-color="#0A2E32"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#lg-lock)"/>
+        <rect x="14" y="40" width="10" height="11" rx="3" fill="#60A5FA"/>
+        <rect x="27" y="33" width="10" height="18" rx="3" fill="#2DD4BF"/>
+        <rect x="40" y="24" width="10" height="27" rx="3" fill="#34D399"/>
+        <polyline points="13,29 20,26 26,27.5 32,21 39,22.5 49,13.5" fill="none" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="49.5" cy="13" r="2.6" fill="#FACC15" stroke="#0A1120" stroke-width="1"/>
+      </svg>
+    </div>
+    <h2 id="lock-title">3R 추세 매매 보드</h2>
+    <p class="lock-sub">가족 암호를 한 번 입력하면 이 기기와 가족 클라우드가 <strong>자동으로 동기화</strong>됩니다. 다음부터는 입력 없이 바로 열려요.</p>
+    <form id="lock-form" autocomplete="off" novalidate>
+      <label class="lock-label" for="lock-pass">가족 암호</label>
+      <div class="lock-input-row">
+        <input id="lock-pass" type="password" placeholder="가족 암호" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="button" class="lock-eye" id="btn-lock-eye" aria-label="암호 보기" title="암호 보기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        </button>
+      </div>
+      <div class="lock-msg" id="lock-msg" role="alert" aria-live="assertive"></div>
+      <button type="submit" class="btn primary lock-btn" id="btn-lock-unlock">잠금 해제 · 동기화 시작</button>
+    </form>
+    <button type="button" class="lock-offline" id="btn-lock-offline">오프라인 모드로 계속 (이 기기에만 저장)</button>
+    <p class="lock-foot">데이터는 가족 암호로 보호된 Supabase에 동기화되며, 가족 암호는 이 기기에만 저장됩니다.</p>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1258,14 +1373,36 @@
      Helpers & keys
      ============================================================ */
   const $ = function (id) { return document.getElementById(id); };
+
+  /* ---- cloud sync config (public browser key) ---- */
+  const CLOUD = {
+    url: 'https://rulrahfpmeqczzvdxmqh.supabase.co',
+    key: 'sb_publishable_IQT9eYPjwDpn510Xhgm4Xw_hfyuBFPU'
+  };
+  const PASS_KEY = 't3r_cloud_pass';
+  const SYNC_EXCLUDE = { 't3r_cloud_pass': 1, 't3r_theme': 1 };
+  const isCloudKey = function (k) {
+    return (k.indexOf('t3r_') === 0 || k.indexOf('c_') === 0) && !SYNC_EXCLUDE[k];
+  };
+  let suppressSync = false;
+  let dirty = false;
+  let pushTimer = null;
+  let cloudPass = '';
+  let syncMode = 'locked';
+  let syncChain = Promise.resolve();
+  let lastSyncAt = null;
+  let lastPullAttemptAt = 0;
+
   const lsGet = function (k, d) {
     try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
   };
   const lsSet = function (k, v) {
     try { localStorage.setItem(k, String(v)); } catch (e) {}
+    if (!suppressSync && isCloudKey(k)) scheduleSync();
   };
   const lsDel = function (k) {
     try { localStorage.removeItem(k); } catch (e) {}
+    if (!suppressSync && isCloudKey(k)) scheduleSync();
   };
   const escapeHtml = function (s) {
     return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1465,7 +1602,10 @@
     }
   };
   tabBtns.forEach(function (b) {
-    b.addEventListener('click', function () { setTab(b.dataset.tab); });
+    b.addEventListener('click', function () {
+      setTab(b.dataset.tab);
+      maybeAutoPull();
+    });
   });
 
   /* ============================================================
@@ -2761,6 +2901,311 @@
   });
 
   /* ============================================================
+     Cloud sync (Supabase RPC via fetch) + family passcode lock
+     ============================================================ */
+  function cloudHeaders() {
+    return {
+      'apikey': CLOUD.key,
+      'Authorization': 'Bearer ' + CLOUD.key,
+      'Content-Type': 'application/json'
+    };
+  }
+  function cloudRpc(fn, body) {
+    return fetch(CLOUD.url + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: cloudHeaders(),
+      body: JSON.stringify(body),
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        let data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+        if (!res.ok) {
+          const err = new Error('rpc_' + res.status);
+          err.status = res.status;
+          err.data = data;
+          const blob = String(txt || '') + ' ' + JSON.stringify(data || {});
+          err.invalidPass = (res.status === 400 || res.status === 401 || res.status === 403) && /invalid_passcode|passcode|invalid.*pass/i.test(blob);
+          err.missingFn = res.status === 404 || /PGRST202/.test(blob);
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function collectCloudState() {
+    const dump = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && isCloudKey(k)) dump[k] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    return dump;
+  }
+  function hasCloudKeys(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    return Object.keys(obj).some(function (k) { return isCloudKey(k); });
+  }
+  function applyCloudState(remote) {
+    if (!remote || typeof remote !== 'object') return 0;
+    suppressSync = true;
+    let applied = 0;
+    try {
+      const remove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && isCloudKey(k) && !Object.prototype.hasOwnProperty.call(remote, k)) remove.push(k);
+      }
+      remove.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      Object.keys(remote).forEach(function (k) {
+        if (isCloudKey(k)) {
+          try { localStorage.setItem(k, String(remote[k])); applied++; } catch (e) {}
+        }
+      });
+    } finally {
+      suppressSync = false;
+    }
+    return applied;
+  }
+  function reloadFromStorage() {
+    confirmDelKey = null;
+    pendingClosePosKey = null;
+    hideDraftNote();
+    loadState();
+    applyStateToInputs();
+    syncCurUI();
+    loadSimInputs();
+    renderCalc();
+    renderChecks();
+    renderPositions();
+    renderJournal();
+    renderSim();
+    updateBackupMeta();
+  }
+  function fmtClock(d) {
+    if (!d) return '';
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function setSyncStatus(mode) {
+    syncMode = mode;
+    const labels = { ok: '동기화됨 ✓', saving: '저장 중...', offline: '오프라인', locked: '잠금', error: '동기화 오류' };
+    const label = labels[mode] || mode;
+    const b = $('sync-badge');
+    if (b) b.className = 'sync-badge ' + mode;
+    const t = $('sync-text');
+    if (t) t.textContent = label;
+    const st = $('cloud-status-text');
+    if (st) {
+      if (mode === 'ok') st.textContent = '클라우드와 동기화됨' + (lastSyncAt ? ' · 마지막 ' + fmtClock(lastSyncAt) : '');
+      else if (mode === 'saving') st.textContent = '클라우드와 맞추는 중...';
+      else if (mode === 'offline') st.textContent = cloudPass ? '오프라인 · 연결되면 다시 맞춰요' : '오프라인 모드 · 이 기기에만 저장 중';
+      else if (mode === 'locked') st.textContent = '잠금 상태 · 가족 암호를 입력하면 클라우드와 동기화됩니다';
+      else st.textContent = '동기화 오류 · 잠시 후 “지금 동기화”를 눌러 주세요';
+    }
+    const lo = $('btn-cloud-logout');
+    if (lo) lo.textContent = cloudPass ? '동기화 잠금 / 로그아웃' : '가족 암호 입력 (동기화 켜기)';
+  }
+  function queueSync(task) {
+    syncChain = syncChain.then(task, task).catch(function () {});
+    return syncChain;
+  }
+  function scheduleSync() {
+    if (!cloudPass) return;
+    dirty = true;
+    setSyncStatus('saving');
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () {
+      pushTimer = null;
+      queueSync(function () { return doPush(); });
+    }, 1000);
+  }
+  function handleSyncError(err) {
+    if (err && err.invalidPass) {
+      try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+      cloudPass = '';
+      dirty = false;
+      setSyncStatus('locked');
+      openLock('가족 암호가 더 이상 맞지 않아요. 다시 입력해 주세요.');
+      return;
+    }
+    if (!err || !err.status) setSyncStatus('offline');
+    else setSyncStatus('error');
+  }
+  function doPush() {
+    if (!cloudPass) return Promise.resolve(false);
+    setSyncStatus('saving');
+    const pass = cloudPass;
+    const snapshot = collectCloudState();
+    return cloudRpc('t3r_push', { p_pass: pass, p_state: snapshot }).then(function () {
+      dirty = false;
+      lastSyncAt = new Date();
+      setSyncStatus('ok');
+      return true;
+    }).catch(function (err) {
+      handleSyncError(err);
+      return false;
+    });
+  }
+  function doPull() {
+    if (!cloudPass) return Promise.resolve(false);
+    setSyncStatus('saving');
+    const pass = cloudPass;
+    return cloudRpc('t3r_pull', { p_pass: pass }).then(function (data) {
+      lastSyncAt = new Date();
+      const remote = (data && typeof data === 'object' && data.state && typeof data.state === 'object') ? data.state : {};
+      if (hasCloudKeys(remote)) {
+        applyCloudState(remote);
+        reloadFromStorage();
+        setSyncStatus('ok');
+        return true;
+      }
+      if (Object.keys(collectCloudState()).length > 0) return doPush();
+      setSyncStatus('ok');
+      return true;
+    }).catch(function (err) {
+      handleSyncError(err);
+      return false;
+    });
+  }
+  function syncNow(opts) {
+    opts = opts || {};
+    if (!cloudPass) {
+      if (opts.manual) openLock();
+      return;
+    }
+    lastPullAttemptAt = Date.now();
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    queueSync(function () {
+      if (dirty) {
+        return doPush().then(function (ok) {
+          if (!ok) return false;
+          if (opts.manual) return doPull();
+          return true;
+        });
+      }
+      return doPull();
+    });
+  }
+  function setLockMsg(txt, isErr) {
+    const el = $('lock-msg');
+    if (!el) return;
+    el.textContent = txt || '';
+    el.className = 'lock-msg' + (txt ? (isErr === false ? ' ok' : ' err') : '');
+  }
+  function setLockLoading(on) {
+    const btn = $('btn-lock-unlock');
+    if (!btn) return;
+    btn.disabled = !!on;
+    btn.textContent = on ? '확인 중...' : '잠금 해제 · 동기화 시작';
+  }
+  function openLock(msg, isErr) {
+    const sc = $('lock-screen');
+    if (!sc) return;
+    sc.hidden = false;
+    document.body.classList.add('lock-on');
+    setLockLoading(false);
+    setLockMsg(msg || '', isErr === false ? false : true);
+    const inp = $('lock-pass');
+    if (inp) {
+      inp.value = '';
+      setTimeout(function () { try { inp.focus(); } catch (e) {} }, 80);
+    }
+    if (!cloudPass) setSyncStatus('locked');
+  }
+  function closeLock() {
+    const sc = $('lock-screen');
+    if (sc) sc.hidden = true;
+    document.body.classList.remove('lock-on');
+  }
+  function attemptUnlock(rawPass) {
+    const pass = String(rawPass || '').trim();
+    if (!pass) { setLockMsg('가족 암호를 입력해 주세요.', true); return; }
+    setLockLoading(true);
+    setLockMsg('', true);
+    cloudRpc('t3r_pull', { p_pass: pass }).then(function (data) {
+      cloudPass = pass;
+      lsSet(PASS_KEY, pass);
+      const remote = (data && typeof data === 'object' && data.state && typeof data.state === 'object') ? data.state : {};
+      if (hasCloudKeys(remote)) {
+        applyCloudState(remote);
+        reloadFromStorage();
+        closeLock();
+        setSyncStatus('ok');
+        toast('가족 암호 확인 완료 · 클라우드 기록을 불러왔어요.');
+      } else {
+        closeLock();
+        setSyncStatus('ok');
+        reloadFromStorage();
+        queueSync(function () { return doPush(); });
+        toast('가족 암호 확인 완료 · 이 기기 기록을 클라우드에 올렸어요.');
+      }
+    }).catch(function (err) {
+      setLockLoading(false);
+      if (err && err.invalidPass) setLockMsg('가족 암호가 맞지 않아요. 다시 확인해 주세요.', true);
+      else if (err && err.missingFn) setLockMsg('아직 동기화 함수(t3r_pull)가 준비되지 않았어요. Supabase에서 SQL을 실행했는지 확인하거나, 아래 오프라인 모드로 계속해 주세요.', true);
+      else if (!err || !err.status) setLockMsg('서버에 연결할 수 없어요. 인터넷 연결을 확인하거나, 아래 오프라인 모드로 계속해 주세요.', true);
+      else setLockMsg('동기화 서버 오류가 났어요 (HTTP ' + (err && err.status) + '). 잠시 후 다시 시도하거나 오프라인 모드로 계속해 주세요.', true);
+    });
+  }
+  function continueOffline() {
+    closeLock();
+    if (!cloudPass) setSyncStatus('offline');
+    toast('오프라인 모드로 열었어요. 이 기기에만 저장됩니다.');
+  }
+  function hasUnsavedDraft() {
+    if (pendingClosePosKey) return true;
+    const t = $('j-ticker'), e = $('j-entry'), x = $('j-exit'), m = $('j-memo');
+    if (t && t.value.trim()) return true;
+    if (e && e.value) return true;
+    if (x && x.value) return true;
+    if (m && m.value.trim()) return true;
+    return false;
+  }
+  function maybeAutoPull() {
+    if (!cloudPass || document.hidden) return;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
+    if (hasUnsavedDraft()) return;
+    if (Date.now() - lastPullAttemptAt < 2500) return;
+    syncNow({ manual: false });
+  }
+  function initCloud() {
+    cloudPass = lsGet(PASS_KEY, '');
+    if (cloudPass) {
+      setSyncStatus('saving');
+      lastPullAttemptAt = Date.now();
+      queueSync(function () { return doPull(); });
+    } else {
+      setSyncStatus('locked');
+      openLock();
+    }
+  }
+
+  $('btn-sync-now').addEventListener('click', function () { syncNow({ manual: true }); });
+  $('btn-cloud-logout').addEventListener('click', function () {
+    if (!cloudPass) { openLock(); return; }
+    try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+    cloudPass = '';
+    dirty = false;
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    setSyncStatus('locked');
+    openLock('동기화 잠금을 해제했어요. 다시 들어가려면 가족 암호를 입력하거나 오프라인 모드로 계속하세요.');
+  });
+  $('lock-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    attemptUnlock($('lock-pass').value);
+  });
+  $('btn-lock-offline').addEventListener('click', function () { continueOffline(); });
+  $('btn-lock-eye').addEventListener('click', function () {
+    const inp = $('lock-pass');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    $('btn-lock-eye').setAttribute('aria-label', inp.type === 'password' ? '암호 보기' : '암호 숨기기');
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) maybeAutoPull(); });
+  window.addEventListener('focus', function () { maybeAutoPull(); });
+
+  /* ============================================================
      Backup (JSON), basket chips, meta
      ============================================================ */
   const backupMsg = $('backup-msg');
@@ -2780,7 +3225,7 @@
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && (k.indexOf('t3r_') === 0 || k.indexOf('c_') === 0)) dump[k] = localStorage.getItem(k);
+        if (k && (k.indexOf('t3r_') === 0 || k.indexOf('c_') === 0) && k !== PASS_KEY) dump[k] = localStorage.getItem(k);
       }
     } catch (e) {}
     downloadBlob(JSON.stringify(dump, null, 2), 'trend-3r-backup-' + todayStr() + '.json', 'application/json');
@@ -2798,7 +3243,7 @@
         if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
         let count = 0;
         Object.keys(data).forEach(function (k) {
-          if (k.indexOf('t3r_') === 0 || k.indexOf('c_') === 0) {
+          if ((k.indexOf('t3r_') === 0 || k.indexOf('c_') === 0) && k !== PASS_KEY) {
             lsSet(k, data[k]);
             count++;
           }
@@ -2860,6 +3305,7 @@
     const savedTab = sessionStorage.getItem(K.tab);
     if (savedTab && $('panel-' + savedTab)) setTab(savedTab, { keepScroll: true });
   } catch (e) {}
+  initCloud();
 })();
 </script>
 </body>

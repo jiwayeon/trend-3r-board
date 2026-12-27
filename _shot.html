@@ -16,10 +16,12 @@
   var h = parseInt(p.get('h') || '844', 10);
   var tab = p.get('tab');
   if (tab) { try { sessionStorage.setItem('t3r_tab', tab); } catch (e) {} }
+  if (p.get('resetpass') === '1') {
+    try { localStorage.removeItem('t3r_cloud_pass'); } catch (e) {}
+  }
   var f = document.createElement('iframe');
   f.id = 'frame';
-  var cb = p.get('cb');
-  f.src = './index.html' + (cb ? '?cb=' + cb : '');
+  f.src = './index.html' + (p.get('cb') ? '?cb=' + p.get('cb') : '');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   f.addEventListener('load', function () {
@@ -29,6 +31,40 @@
       s.textContent = 'html{scrollbar-width:none} ::-webkit-scrollbar{display:none;width:0;height:0}';
       d.head.appendChild(s);
     } catch (e) {}
+    if (p.get('mock') === '1') {
+      try {
+        var win = f.contentWindow;
+        var remote = {};
+        try { remote = JSON.parse(decodeURIComponent(p.get('remote') || '{}')); } catch (e) {}
+        win.__mockRemote = remote;
+        win.__mockPushed = [];
+        win.__mockCalls = [];
+        win.fetch = function (url, opts) {
+          return new Promise(function (resolve) {
+            var name = String(url).split('/rpc/')[1];
+            var body = {};
+            try { body = JSON.parse((opts && opts.body) || '{}'); } catch (e) {}
+            win.__mockCalls.push(name);
+            setTimeout(function () {
+              if (p.get('mockfail') === '1') {
+                resolve(new Response(JSON.stringify({ code: 'PGRST202', message: 'Could not find the function public.' + name }), { status: 404, headers: { 'Content-Type': 'application/json' } }));
+                return;
+              }
+              if (body.p_pass !== (p.get('mockpass') || '1234')) {
+                resolve(new Response(JSON.stringify({ code: 'P0001', message: 'invalid_passcode' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
+                return;
+              }
+              if (name === 't3r_pull') {
+                resolve(new Response(JSON.stringify({ state: win.__mockRemote, updated_at: '2026-12-27T06:00:00Z' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+              } else {
+                win.__mockPushed.push(body.p_state);
+                resolve(new Response(JSON.stringify({ ok: true, updated_at: '2026-12-27T06:00:00Z' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+              }
+            }, 150);
+          });
+        };
+      } catch (e) {}
+    }
   });
   document.body.appendChild(f);
 })();
