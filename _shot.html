@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>capture frame (temporary)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #dfe3ea; overflow: hidden; }
+  iframe { display: block; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get('w') || '390', 10);
+  var h = parseInt(p.get('h') || '844', 10);
+  var f = document.createElement('iframe');
+  f.id = 'frame';
+  f.src = './index.html';
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
