@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "strategy": "깡토 × 올투 3R 추세 돌파 (v3.0)",
-  "generated_at": "2026-12-27T16:39:39+09:00",
-  "generated_at_utc": "2026-12-27T07:39:39+00:00",
+  "generated_at": "2026-12-27T17:06:14+09:00",
+  "generated_at_utc": "2026-12-27T08:06:14+00:00",
   "data_source": "Yahoo Finance via yfinance (auto_adjust=True)",
   "latest_trading_date": "2026-12-24",
   "rules": {
