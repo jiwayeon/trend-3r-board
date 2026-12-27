@@ -380,9 +380,9 @@
   .pos-gauge { padding: 2px 2px 0; }
   .g-track { position: relative; height: 8px; border-radius: 999px; }
   .g-zone { position: absolute; top: 0; height: 8px; }
-  .g-zone.z-loss { left: 0; width: 16.67%; background: var(--bad-bg); border-radius: 999px 0 0 999px; }
-  .g-zone.z-hold { left: 16.67%; width: 50%; background: var(--warn-bg); }
-  .g-zone.z-take { left: 66.67%; width: 33.33%; background: var(--ok-bg); border-radius: 0 999px 999px 0; }
+  .g-zone.z-loss { left: 0; width: 14.29%; background: var(--bad-bg); border-radius: 999px 0 0 999px; }
+  .g-zone.z-hold { left: 14.29%; width: 42.86%; background: var(--warn-bg); }
+  .g-zone.z-take { left: 57.14%; width: 42.86%; background: var(--ok-bg); border-radius: 0 999px 999px 0; }
   .g-dot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--text); border: 3px solid var(--card); box-shadow: 0 0 0 1.5px var(--text); transform: translate(-50%, -50%); transition: left .25s ease; }
   .g-labels { position: relative; height: 14px; margin-top: 5px; }
   .g-labels span { position: absolute; transform: translateX(-50%); font-size: 10px; color: var(--faint); font-weight: 600; white-space: nowrap; }
@@ -479,6 +479,53 @@
   .basket-chip:active { transform: scale(.96); }
   .footer-note { margin: 2px 4px 0; font-size: 11px; color: var(--faint); line-height: 1.55; text-align: center; }
 
+  /* ---------- signals tab ---------- */
+  .s-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .s-big { display: flex; align-items: baseline; gap: 6px; font-size: clamp(34px, 9vw, 46px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+  .s-big .unit { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .68); letter-spacing: 0; }
+  .s-updated { font-size: 11px; color: rgba(255, 255, 255, .74); text-align: right; line-height: 1.5; }
+  .s-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .s-hero-actions .btn { min-height: 38px; font-size: 12px; }
+  .mkt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+  .mkt-item { background: var(--fill); border-radius: var(--r-in); padding: 12px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .mkt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mkt-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .mkt-price { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .mkt-sub { font-size: 11px; color: var(--quiet); line-height: 1.4; }
+  .mkt-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mkt-badges .pill { white-space: normal; line-height: 1.35; }
+  .sig-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-filters .chip { font-size: 12.5px; min-height: 36px; padding: 0 12px; }
+  .sig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+  .sig-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .sig-card.st-buy { border-color: rgba(16, 185, 129, .5); box-shadow: 0 0 0 1.5px var(--ok-bg), var(--shadow); }
+  .sig-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .sig-id { min-width: 0; }
+  .sig-ticker { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
+  .sig-name { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
+  .sig-status.pill { flex-shrink: 0; white-space: normal; text-align: center; justify-content: center; padding: 6px 10px; font-size: 12px; border-radius: 12px; line-height: 1.25; }
+  .sig-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .sig-price { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+  .sig-change { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .sig-change.up { color: var(--rise); }
+  .sig-change.down { color: var(--fall); }
+  .sig-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .sig-metric { background: var(--fill); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .sig-metric .k { font-size: 10px; color: var(--quiet); font-weight: 600; }
+  .sig-metric .v { font-size: 13px; font-weight: 800; margin-top: 2px; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
+  .sig-metric .v.ok { color: var(--ok); }
+  .sig-metric .v.warn { color: var(--warn); }
+  .sig-metric .v.bad { color: var(--bad); }
+  .sig-metric .s { font-size: 10px; color: var(--quiet); margin-top: 1px; line-height: 1.3; }
+  .sig-levels { display: flex; flex-direction: column; gap: 5px; }
+  .sig-level { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 11px; background: var(--fill); min-width: 0; }
+  .sig-level .l-k { font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .sig-level .l-v { text-align: right; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .sig-level .l-v small { display: block; font-size: 10px; font-weight: 600; color: var(--quiet); margin-top: 1px; white-space: normal; }
+  .sig-level.tp3 { background: var(--ok-bg); }
+  .sig-level.tp6 { background: var(--accent-soft); }
+  .sig-card .btn.sig-calc-btn { align-self: stretch; }
+
   /* ---------- bottom nav dock ---------- */
   nav.tabs {
     position: fixed;
@@ -494,8 +541,8 @@
     padding: 6px;
     box-shadow: 0 16px 40px -12px rgba(9, 17, 32, .35), 0 0 0 1px var(--line);
   }
-  nav.tabs .inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
-  nav.tabs button { position: relative; border: 0; background: transparent; color: var(--quiet); font: inherit; font-size: 10.5px; font-weight: 700; min-height: 52px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; padding: 4px 0; letter-spacing: -0.01em; transition: transform .12s ease, color .15s ease, background .15s ease; }
+  nav.tabs .inner { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; }
+  nav.tabs button { position: relative; border: 0; background: transparent; color: var(--quiet); font: inherit; font-size: 10px; font-weight: 700; min-height: 52px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; padding: 4px 0; letter-spacing: -0.01em; transition: transform .12s ease, color .15s ease, background .15s ease; }
   nav.tabs .glyph { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   nav.tabs button.active { color: var(--accent); background: var(--accent-soft); }
   nav.tabs button:active { transform: scale(.94); }
@@ -619,6 +666,9 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="glyph-signal" viewBox="0 0 24 24">
+    <polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>
+  </symbol>
   <symbol id="glyph-calc" viewBox="0 0 24 24">
     <rect x="4" y="3" width="16" height="18" rx="3"/><line x1="8" y1="7.5" x2="16" y2="7.5"/>
     <line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/>
@@ -684,8 +734,48 @@
     <button type="button" class="sync-now" id="btn-sync-now">지금 동기화</button>
   </div>
 
+  <!-- ================= TAB 0: 오늘 신호 ================= -->
+  <section class="panel active" id="panel-signals" aria-label="오늘 신호">
+    <div class="hero p-full">
+      <div class="hero-top">
+        <div class="hero-label" id="sig-hero-label">오늘의 추세 신호 · 깡토×올투 3R 돌파</div>
+        <span class="hero-badge" id="sig-hero-badge">불러오는 중…</span>
+      </div>
+      <div class="s-hero-row">
+        <div class="s-big"><span id="sig-buy-count">–</span><span class="unit">개 돌파 신호</span></div>
+        <div class="s-updated" id="sig-updated">signals.json 불러오는 중…</div>
+      </div>
+      <div class="hero-note" id="sig-hero-note">매일 아침 07:45(KST) GitHub Actions가 실제 확정 종가로 자동 갱신합니다. 지수 200일선 위에서 Stage 2 + 직전 20일 고가를 돌파한 종목만 돌파 진입 신호로 표시합니다.</div>
+      <div class="s-hero-actions">
+        <button type="button" class="btn ghost sm" id="btn-sig-refresh">새로고침</button>
+      </div>
+    </div>
+
+    <div class="card p-full" id="sig-market-card">
+      <h2 class="card-title">시장 온도계 <span class="meta">200일선 + 분산일 25일</span></h2>
+      <div class="mkt-grid" id="sig-market-grid"></div>
+      <p class="hint-text">분산일은 <strong>차단 규칙이 아니라 온도계</strong>입니다. 0~2 건강 · 3 주의 · 4~5 경고 · 6+ 위험 — 경고여도 진입을 막지 않고 비중만 줄입니다.</p>
+    </div>
+
+    <div class="sig-filters p-full" id="sig-filters" role="group" aria-label="신호 필터">
+      <button type="button" class="chip active" data-sig-filter="all">전체</button>
+      <button type="button" class="chip" data-sig-filter="US_ETF">미국 ETF</button>
+      <button type="button" class="chip" data-sig-filter="US_MEGA">미국 대형주</button>
+      <button type="button" class="chip" data-sig-filter="KR_ETF">한국 ETF</button>
+      <button type="button" class="chip" data-sig-filter="BUY_SIGNAL">돌파 신호만</button>
+    </div>
+
+    <div class="sig-grid p-full" id="sig-list" aria-live="polite"></div>
+    <div class="empty-card p-full" id="sig-empty" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+      <strong id="sig-empty-title">오늘 신호를 불러오는 중이에요</strong>
+      <span id="sig-empty-text">signals.json을 불러오면 시장 온도계와 종목별 신호가 표시됩니다.</span>
+      <button type="button" class="btn ghost sm" id="btn-sig-empty-retry">다시 불러오기</button>
+    </div>
+  </section>
+
   <!-- ================= TAB 1: 계산기 ================= -->
-  <section class="panel active" id="panel-calc" aria-label="계산기">
+  <section class="panel" id="panel-calc" aria-label="계산기">
     <div class="hero c-hero">
       <div class="hero-top">
         <div class="hero-label" id="hero-label">권장 매수 수량 · 3/5유닛</div>
@@ -710,9 +800,9 @@
         <div class="ladder-node stop"><span class="lv-k">−1R 손절</span><span class="lv-v" id="hl-stop">-</span></div>
         <div class="ladder-node entry"><span class="lv-k">진입 0R</span><span class="lv-v" id="hl-entry">-</span></div>
         <div class="ladder-node tp"><span class="lv-k">+3R 절반익절</span><span class="lv-v" id="hl-3r">-</span></div>
-        <div class="ladder-node run"><span class="lv-k">+5R 홀딩</span><span class="lv-v" id="hl-5r">-</span></div>
+        <div class="ladder-node run"><span class="lv-k">+6R 잔량익절</span><span class="lv-v" id="hl-6r">-</span></div>
       </div>
-      <div class="hero-note" id="out-summary">진입가와 손절폭(%)을 입력하면 수량과 1R~5R 목표가가 바로 계산됩니다.</div>
+      <div class="hero-note" id="out-summary">진입가와 손절폭(%)을 입력하면 수량과 1R~6R 목표가가 바로 계산됩니다.</div>
     </div>
 
     <div class="card c-set">
@@ -720,7 +810,7 @@
       <div class="fields">
         <div class="field full">
           <label for="in-account">계좌 총액</label>
-          <input id="in-account" type="number" inputmode="decimal" step="any" placeholder="예: 100000000" autocomplete="off">
+          <input id="in-account" type="text" inputmode="decimal" placeholder="예: 100,000,000" autocomplete="off">
         </div>
         <div class="field full">
           <label>1회 최대 리스크 (Max 2% 룰)</label>
@@ -742,7 +832,7 @@
           </div>
         </div>
         <div class="field full">
-          <label>시장 장세 필터 <span class="lab-sub">QQQ 200일선 / 코스피 60일선</span></label>
+          <label>시장 장세 필터 <span class="lab-sub">지수 200일선 · 미국 SPY / 한국 KODEX 200</span></label>
           <div class="chips" id="regime-chips">
             <button type="button" class="chip" data-regime="bull">강세 (이평선 위)</button>
             <button type="button" class="chip" data-regime="neutral">중립·초기</button>
@@ -761,11 +851,11 @@
         </div>
         <div class="field">
           <label for="in-entry">진입가</label>
-          <input id="in-entry" type="number" inputmode="decimal" step="any" placeholder="예: 100000" autocomplete="off">
+          <input id="in-entry" type="text" inputmode="decimal" placeholder="예: 100,000" autocomplete="off">
         </div>
         <div class="field">
           <label for="in-stop-pct">손절폭 (%)</label>
-          <input id="in-stop-pct" type="number" inputmode="decimal" step="0.1" placeholder="예: 8" autocomplete="off">
+          <input id="in-stop-pct" type="text" inputmode="decimal" placeholder="예: 8" autocomplete="off">
         </div>
       </div>
       <div class="chips" id="stop-presets">
@@ -800,10 +890,10 @@
         </div>
         <div class="r-row">
           <div class="left">
-            <div class="tag"><span class="dot ok"></span>+5R (잔여 추세 홀딩)</div>
-            <div class="desc">5일선 절반 / 10일선 2일 연속 이탈 전량</div>
+            <div class="tag"><span class="dot ok"></span>+6R (잔량 익절 · 50일선 청산)</div>
+            <div class="desc">+6R 도달 시 잔량 전량 익절 · 종가 50일선 이탈 시 먼저 청산</div>
           </div>
-          <div class="price"><span id="lv-5r">-</span><span class="sub" id="lv-5r-p">-</span></div>
+          <div class="price"><span id="lv-6r">-</span><span class="sub" id="lv-6r-p">-</span></div>
         </div>
       </div>
 
@@ -818,7 +908,7 @@
       <div class="scen-list" id="scen-list"></div>
       <div class="custom-ret">
         <label for="in-ret-custom">임의 수익률로 계산 (%)</label>
-        <input id="in-ret-custom" type="number" inputmode="decimal" step="any" placeholder="예: 12 (또는 -4)" autocomplete="off">
+        <input id="in-ret-custom" type="text" inputmode="decimal" placeholder="예: 12 (또는 -4)" autocomplete="off">
         <div class="ret-out" id="ret-custom-out">수익률을 입력하면 가격·R배수·권장 행동을 알려드려요.</div>
       </div>
       <div class="note-box" id="be-note">진입가와 손절폭을 입력하면 본전 스톱 상향가와 절반 익절 금액이 계산됩니다.</div>
@@ -829,7 +919,7 @@
       <div class="fields">
         <div class="field">
           <label for="in-atr">ATR14 (금액 또는 %)</label>
-          <input id="in-atr" type="number" inputmode="decimal" step="any" placeholder="예: 5.2 (퍼센트 기준)" autocomplete="off">
+          <input id="in-atr" type="text" inputmode="decimal" placeholder="예: 5.2 (퍼센트 기준)" autocomplete="off">
         </div>
         <div class="field">
           <label>권장 ATR 손절 (×1.5)</label>
@@ -894,6 +984,27 @@
       <div class="hero-note" id="pos-sum-note">보유 종목을 추가하면 현재가 입력만으로 평가손익과 R배수를 자동 추적합니다.</div>
     </div>
 
+    <div class="card p-full" id="pos-baseline-card">
+      <h2 class="card-title">잔량 청산 기준선 <span class="pill ok" id="pos-baseline-badge">50일선 / +6R (확정)</span></h2>
+      <div class="r-table">
+        <div class="r-row">
+          <div class="left">
+            <div class="tag"><span class="dot ok"></span>+6R 목표 — 잔량 전량 익절</div>
+            <div class="desc">진입가 + 6R (R = 진입가 × 손절폭%) · 가장 최근 포지션 기준</div>
+          </div>
+          <div class="price"><span id="pos-6r-price">-</span><span class="sub" id="pos-6r-sub">포지션을 추가하면 자동 계산</span></div>
+        </div>
+        <div class="r-row">
+          <div class="left">
+            <div class="tag"><span class="dot warn"></span>50일선 종가 이탈 — 잔량 청산</div>
+            <div class="desc">종가가 50일선 아래로 떨어지면 다음 날 시가에 잔량 청산 (장중 터치는 무시)</div>
+          </div>
+          <div class="price"><span id="pos-ma50-ref">-</span><span class="sub" id="pos-ma50-sub">신호 탭의 종목별 50일선 확인</span></div>
+        </div>
+      </div>
+      <p class="hint-text">확정 규칙: <strong>+3R에서 절반 익절 + 본전 스톱</strong>, 남은 잔량은 <strong>+6R 목표 또는 50일선 종가 이탈</strong> 중 먼저 닿는 쪽에서 청산합니다. 10일선 2일 연속 이탈은 참고용(단기 예시)입니다.</p>
+    </div>
+
     <div class="card p-full" id="pos-add-card">
       <h2 class="card-title">보유 포지션 추가 <span class="meta">현재가가 바뀌면 R배수·상태 배지 자동 갱신</span></h2>
       <div class="fields pos-add-fields">
@@ -903,19 +1014,19 @@
         </div>
         <div class="field">
           <label for="p-entry">진입가</label>
-          <input id="p-entry" type="number" inputmode="decimal" step="any" placeholder="예: 500" autocomplete="off">
+          <input id="p-entry" type="text" inputmode="decimal" placeholder="예: 100,000" autocomplete="off">
         </div>
         <div class="field">
           <label for="p-qty">수량 (주)</label>
-          <input id="p-qty" type="number" inputmode="decimal" step="any" placeholder="예: 60" autocomplete="off">
+          <input id="p-qty" type="text" inputmode="decimal" placeholder="예: 60" autocomplete="off">
         </div>
         <div class="field">
           <label for="p-stop">초기 손절폭 (%)</label>
-          <input id="p-stop" type="number" inputmode="decimal" step="0.1" placeholder="예: 8" value="8" autocomplete="off">
+          <input id="p-stop" type="text" inputmode="decimal" placeholder="예: 8" value="8" autocomplete="off">
         </div>
         <div class="field">
           <label for="p-cur">현재가 (선택)</label>
-          <input id="p-cur" type="number" inputmode="decimal" step="any" placeholder="비우면 진입가" autocomplete="off">
+          <input id="p-cur" type="text" inputmode="decimal" placeholder="비우면 진입가" autocomplete="off">
         </div>
       </div>
       <button type="button" class="btn primary" id="btn-add-pos">포지션 추가</button>
@@ -961,7 +1072,7 @@
     <div class="card">
       <h2 class="card-title">주간 운영 루틴 <span class="meta">깡토 × 오닐 식</span></h2>
       <div class="routine">
-        <div class="rt-item"><span class="rt-day">토</span><div><div class="rt-k">토요일 · 장 마감 후</div><div class="rt-v">시장 레짐 확인(QQQ 200일선 / 코스피 60일선) → Stage 2 + 상대강도 상위 20~30개 추출.</div></div></div>
+        <div class="rt-item"><span class="rt-day">토</span><div><div class="rt-k">토요일 · 장 마감 후</div><div class="rt-v">시장 레짐 확인(SPY / KODEX 200 200일선 + 분산일 배지) → Stage 2 + 상대강도 상위 20~30개 추출.</div></div></div>
         <div class="rt-item"><span class="rt-day">일</span><div><div class="rt-k">일요일</div><div class="rt-v">인더스트리 액션(섹터 동반 상승)·건전한 조정 확인 → 워치리스트 10종목 이하 압축 → 계산기로 진입가·손절가·수량 사전 확정.</div></div></div>
         <div class="rt-item"><span class="rt-day">평일</span><div><div class="rt-k">평일</div><div class="rt-v">알림 울린 종목만 예약/종가 진입. 체결 즉시 −1R 손절 예약. 조건 없으면 아무것도 안 함(현금도 포지션).</div></div></div>
         <div class="rt-item"><span class="rt-day">월말</span><div><div class="rt-k">월말</div><div class="rt-v">승률·평균 R·규칙 준수율 복기. <strong>30거래 미만이면 규칙 수정 금지</strong>.</div></div></div>
@@ -1045,15 +1156,15 @@
         </div>
         <div class="field">
           <label for="j-entry">진입가</label>
-          <input id="j-entry" type="number" inputmode="decimal" step="any" placeholder="100000" autocomplete="off">
+          <input id="j-entry" type="text" inputmode="decimal" placeholder="100,000" autocomplete="off">
         </div>
         <div class="field">
           <label for="j-exit">청산가</label>
-          <input id="j-exit" type="number" inputmode="decimal" step="any" placeholder="124000" autocomplete="off">
+          <input id="j-exit" type="text" inputmode="decimal" placeholder="124,000" autocomplete="off">
         </div>
         <div class="field">
           <label for="j-stop">초기 손절폭 (%)</label>
-          <input id="j-stop" type="number" inputmode="decimal" step="0.1" placeholder="8" autocomplete="off">
+          <input id="j-stop" type="text" inputmode="decimal" placeholder="8" autocomplete="off">
         </div>
         <div class="field">
           <label>결과 preview (R배수)</label>
@@ -1071,7 +1182,7 @@
         </div>
         <div class="field full">
           <label for="j-memo">메모 (분할익절, MAE/MFE, 복기)</label>
-          <textarea id="j-memo" placeholder="예: +3R 절반 익절 후 본전 스톱, 나머지 10일선 이탈 청산"></textarea>
+          <textarea id="j-memo" placeholder="예: +3R 절반 익절 후 본전 스톱, 나머지 50일선 이탈 청산"></textarea>
         </div>
       </div>
       <button type="button" class="btn primary" id="btn-add-log">매매일지에 저장</button>
@@ -1126,43 +1237,50 @@
   <!-- ================= TAB 5: 원칙 ================= -->
   <section class="panel" id="panel-rules" aria-label="원칙과 참고">
     <div class="card p-full">
-      <h2 class="card-title">깡토 3R 핵심 원칙 <span class="meta">요약 5원칙</span></h2>
+      <h2 class="card-title">확정 5규칙 · 깡토×올투 3R 추세 돌파 <span class="meta">288회 백테스트 확정</span></h2>
       <div class="rule-grid">
         <div class="rule-item">
           <span class="rule-no">1</span>
           <div>
-            <div class="rule-k">Max 2% 룰 &amp; 손절폭 −5~−10%</div>
-            <div class="rule-v">1회 매매 최대 손실은 계좌의 <strong>1~2% 이내</strong>. 추세추종은 손절이 −5%보다 짧으면 휩소와 수수료에 녹으므로 보통 <strong>−7~−8%</strong>(고변동성 종목은 ATR14 × 1.5)로 둡니다.</div>
+            <div class="rule-k">200일선 필터 + 분산일은 온도계만</div>
+            <div class="rule-v">시장 지수(<strong>미국 SPY / 한국 KODEX 200</strong>)가 200일선 위일 때만 신규 진입합니다. 분산일 25거래일 카운트(0~2 건강 / 3 주의 / 4~5 경고 / 6+ 위험)는 <strong>진입 차단이 아닌 비중 참고 배지</strong>입니다. 백테스트에서 분산일 5회↑ 진입 차단은 미국 ETF Calmar를 −0.11 떨어뜨렸습니다.</div>
           </div>
         </div>
         <div class="rule-item">
           <span class="rule-no">2</span>
           <div>
-            <div class="rule-k">+3R 절반 익절 · 본전 스톱</div>
-            <div class="rule-v">목표 3R(+21~24%) 도달 시 <strong>절반을 팔아 본전 쿠션</strong>을 챙기고, 남은 물량 손절선을 본전(0%)으로 올립니다. 나머지는 5일선 / 10일선(2일 연속 이탈) 등 추세가 꺾일 때까지 홀딩.</div>
+            <div class="rule-k">Stage 2 정배열 + 직전 20일 고가 돌파</div>
+            <div class="rule-v"><strong>Close &gt; SMA50 &gt; SMA200</strong>, SMA200 우상향, 그리고 종가가 <strong>직전 20거래일 최고가</strong>를 넘어설 때 다음 날 진입합니다. 아직 돌파 전이면 ‘상승 대기’로 두고 돌파가를 표시합니다.</div>
           </div>
         </div>
         <div class="rule-item">
           <span class="rule-no">3</span>
           <div>
-            <div class="rule-k">5유닛 점진 배팅 &amp; 장세 필터</div>
-            <div class="rule-v">한 종목 최대 비중(예: 25%)을 5유닛으로 나눠 시작합니다. <strong>3R 성공 시 +1유닛, 손절 시 −1유닛</strong>. 지수가 200일선(국내는 코스피 60일선) 아래면 신규 매수를 쉬거나 최소 유닛만 씁니다.</div>
+            <div class="rule-k">1R = 계좌 1% (Max 2%) · 손절 −8% 또는 ATR14×1.5</div>
+            <div class="rule-v">1회 매매 최대 손실은 계좌의 <strong>1~2% 이내</strong>. 손절은 <strong>고정 −8%</strong> 또는 <strong>ATR14×1.5 (5~10% 클램프)</strong> — 백테스트상 성과는 동급(미국 ETF는 ATR15 약간 우세, 미국 대형주·한국 ETF는 −8% 근소 우세). −5% 이하로 좁히지 않습니다.</div>
           </div>
         </div>
         <div class="rule-item">
           <span class="rule-no">4</span>
           <div>
-            <div class="rule-k">물타기 금지 · 불타기(피라미딩)만</div>
-            <div class="rule-v">하락 종목에 추가 매수는 추세 훼손. 불타기는 <strong>+3R 이상 수익 + 새 돌파 셋업</strong>이 나올 때만 점점 줄여서(100 → 50 → 25 → 10%) 최대 3~4회 이내로 합니다.</div>
+            <div class="rule-k">+3R 절반 익절 · 본전 스톱</div>
+            <div class="rule-v"><strong>+3R</strong> 도달 시 <strong>절반을 팔고</strong> 남은 물량 손절선을 <strong>진입가(본전)</strong>로 올립니다. 수익을 늘리는 장치라기보다 <strong>낙폭을 줄이는 장치</strong>(한국 ETF MDD −20.5% → −12.8%)입니다.</div>
           </div>
         </div>
         <div class="rule-item">
           <span class="rule-no">5</span>
           <div>
-            <div class="rule-k">인더스트리 액션 &amp; 예약 매매</div>
-            <div class="rule-v">개별주가 혼자 오르는 것보다 <strong>같은 섹터 종목들이 동반 상승</strong>할 때 진짜 돌파입니다. 장중 대응 대신 전날·아침에 <strong>알림·예약 주문</strong>을 겁니다.</div>
+            <div class="rule-k">잔량은 +6R 목표 또는 50일선 종가 이탈 청산</div>
+            <div class="rule-v">절반 익절 후 남은 잔량은 <strong>+6R 목표(전량 익절)</strong> 또는 <strong>종가 50일선 이탈</strong> 중 먼저 닿는 쪽에서 청산합니다. 288회 백테스트에서 <strong>3R 절반+6R/50일선(Calmar 0.43)</strong>과 3R 전량(0.40)이 최상위, 20일선(0.15)·10일선 2일 연속(0.10)은 하위였습니다.</div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="card p-full" id="rules-legacy-note">
+      <h2 class="card-title">참고 · 2026-10-01 합동 대담 · 단기 예시 <span class="meta">확정 규칙 아님</span></h2>
+      <div class="note-box">
+        <strong>10일선 2일 연속 이탈 청산</strong>은 2026-10-01 합동 대담 요약의 “3R 절반 → 5일선 절반 → 10일선 2일 연속 전량” 단기·급등주 예시입니다(대담 요약본은 화자 구분 불가). 2010~2026 실제 데이터 288회 백테스트에서는 잦은 매매(미국 ETF 505거래)로 비용·휩소에 잠식되어 <strong>세 바스켓 모두 최하위</strong>(미국 ETF 평균 Calmar 0.10 vs 50일선 0.22 vs 3R 전량 0.40 vs 3R 절반+6R/50일선 0.43)였습니다. 그래서 이 앱의 확정 규칙에서는 <strong>참고용</strong>으로만 둡니다.
       </div>
     </div>
 
@@ -1210,10 +1328,14 @@
           </div>
         </div>
         <div>
-          <div class="basket-cat">국내 대안 (세금 비과세 · 낮 시간 전용)</div>
+          <div class="basket-cat">국내 ETF (200일선 필터 · 낮 시간 전용)</div>
           <div class="basket-grid">
             <button type="button" class="basket-chip" data-ticker="KODEX 200"><strong>KODEX 200</strong><span>코스피200</span></button>
+            <button type="button" class="basket-chip" data-ticker="KODEX 레버리지"><strong>KODEX 레버리지</strong><span>레버리지</span></button>
             <button type="button" class="basket-chip" data-ticker="KODEX 반도체"><strong>KODEX 반도체</strong><span>반도체</span></button>
+            <button type="button" class="basket-chip" data-ticker="TIGER 반도체TOP10"><strong>TIGER 반도체TOP10</strong><span>반도체</span></button>
+            <button type="button" class="basket-chip" data-ticker="SOL 조선TOP3플러스"><strong>SOL 조선TOP3플러스</strong><span>조선</span></button>
+            <button type="button" class="basket-chip" data-ticker="PLUS K방산"><strong>PLUS K방산</strong><span>방산</span></button>
             <button type="button" class="basket-chip" data-ticker="TIGER 미국나스닥100"><strong>TIGER 미국나스닥100</strong><span>나스닥100</span></button>
           </div>
         </div>
@@ -1290,18 +1412,22 @@
       <div class="kv-list">
         <div class="kv"><div class="k">배포 주소</div><div class="v"><a href="https://jiwayeon.github.io/trend-3r-board/" target="_blank" rel="noopener">jiwayeon.github.io/trend-3r-board</a></div></div>
         <div class="kv"><div class="k">소스 저장소</div><div class="v"><a href="https://github.com/jiwayeon/trend-3r-board" target="_blank" rel="noopener">github.com/jiwayeon/trend-3r-board</a></div></div>
-        <div class="kv"><div class="k">버전</div><div class="v">v2.1 · 2026-12-27 업데이트 — 계산기 · 포지션 · 체크 · 일지 · 원칙 + PWA 홈 화면 아이콘 + 가족 암호 잠금 · Supabase 클라우드 동기화</div></div>
+        <div class="kv"><div class="k">버전</div><div class="v">v3.0 · 2026-12-27 업데이트 — 오늘 신호 탭(매일 07:45 KST 자동 갱신) · 천 단위 쉼표 입력 · 3R/6R/50일선 확정 규칙 + 계산기 · 포지션 · 체크 · 일지 · 원칙 + 가족 암호 잠금 · Supabase 클라우드 동기화</div></div>
         <div class="kv"><div class="k">홈 화면에 추가</div><div class="v">아이폰 사파리에서 <strong>공유 → 홈 화면에 추가</strong>를 누르면 “3R 매매 보드” 앱 아이콘으로 전체 화면 실행됩니다.</div></div>
       </div>
     </div>
 
-    <p class="footer-note p-full">3R 추세 매매 보드 v2.1 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
+    <p class="footer-note p-full">3R 추세 매매 보드 v3.0 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
   </section>
 </div>
 
 <nav class="tabs" aria-label="하단 메뉴">
   <div class="inner">
-    <button type="button" class="active" data-tab="calc">
+    <button type="button" class="active" data-tab="signals">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-signal"></use></svg>
+      <span>신호</span>
+    </button>
+    <button type="button" data-tab="calc">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-calc"></use></svg>
       <span>계산기</span>
     </button>
@@ -1421,6 +1547,59 @@
   const numAttr = function (v) {
     const n = Number(v);
     return Number.isFinite(n) && n !== 0 ? String(n) : '';
+  };
+  /* ---- comma formatting for money inputs (display only; stored values stay plain numbers) ---- */
+  const stripComma = function (v) {
+    return String(v === null || v === undefined ? '' : v).replace(/,/g, '').trim();
+  };
+  const parseNum = function (v) {
+    const n = parseFloat(stripComma(v));
+    return Number.isFinite(n) ? n : NaN;
+  };
+  const fmtCommaInput = function (raw) {
+    let s = String(raw === null || raw === undefined ? '' : raw).trim();
+    if (!s) return '';
+    let neg = false;
+    if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
+    s = s.replace(/[^\d.]/g, '');
+    const dot = s.indexOf('.');
+    let intPart = dot >= 0 ? s.slice(0, dot) : s;
+    const decPart = dot >= 0 ? s.slice(dot + 1).replace(/\./g, '').slice(0, 6) : '';
+    intPart = intPart.replace(/^0+(?=\d)/, '');
+    if (intPart === '' && dot === 0) intPart = '0';
+    const withComma = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + withComma + (dot >= 0 ? '.' + decPart : '');
+  };
+  const applyCommaCaret = function (el) {
+    const raw = el.value;
+    const focused = document.activeElement === el;
+    const caret = (focused && typeof el.selectionStart === 'number') ? el.selectionStart : raw.length;
+    const formatted = fmtCommaInput(raw);
+    if (formatted === raw) return formatted;
+    el.value = formatted;
+    if (!focused) return formatted;
+    if (caret >= raw.length) {
+      try { el.setSelectionRange(formatted.length, formatted.length); } catch (e) {}
+      return formatted;
+    }
+    const before = raw.slice(0, caret);
+    const negBefore = before.indexOf('-') !== -1;
+    const sigBefore = before.replace(/[^\d.]/g, '').length;
+    let pos = (negBefore && formatted.charAt(0) === '-') ? 1 : 0;
+    if (sigBefore > 0) {
+      let seen = 0;
+      for (let i = pos; i < formatted.length; i++) {
+        const ch = formatted.charAt(i);
+        if (ch === '-') continue;
+        pos = i + 1;
+        if (/[\d.]/.test(ch)) {
+          seen++;
+          if (seen >= sigBefore) break;
+        }
+      }
+    }
+    try { el.setSelectionRange(pos, pos); } catch (e) {}
+    return formatted;
   };
 
   const K = {
@@ -1582,10 +1761,10 @@
   /* ============================================================
      Tabs
      ============================================================ */
-  const TAB_IDS = ['calc', 'pos', 'check', 'journal', 'rules'];
+  const TAB_IDS = ['signals', 'calc', 'pos', 'check', 'journal', 'rules'];
   const tabBtns = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
   const setTab = function (id, opts) {
-    if (TAB_IDS.indexOf(id) === -1) id = 'calc';
+    if (TAB_IDS.indexOf(id) === -1) id = 'signals';
     tabBtns.forEach(function (b) {
       const on = b.dataset.tab === id;
       b.classList.toggle('active', on);
@@ -1619,22 +1798,22 @@
   const loadState = function () {
     state.cur = lsGet(K.cur, 'KRW');
     if (state.cur !== 'KRW' && state.cur !== 'USD') state.cur = 'KRW';
-    state.account = lsGet(K.account, '');
+    state.account = stripComma(lsGet(K.account, ''));
     state.risk = parseFloat(lsGet(K.risk, '1')) || 1;
     state.unit = parseInt(lsGet(K.unit, '3'), 10) || 3;
     state.regime = lsGet(K.regime, 'bull');
     if (['bull', 'neutral', 'bear'].indexOf(state.regime) === -1) state.regime = 'bull';
     state.ticker = lsGet(K.ticker, '');
-    state.entry = lsGet(K.entry, '');
-    state.stopPct = lsGet(K.stopPct, '8');
+    state.entry = stripComma(lsGet(K.entry, ''));
+    state.stopPct = stripComma(lsGet(K.stopPct, '8'));
     if (!(state.risk > 0)) state.risk = 1;
     if (!(state.unit >= 1 && state.unit <= 5)) state.unit = 3;
   };
   const applyStateToInputs = function () {
-    elAcc.value = state.account;
+    elAcc.value = fmtCommaInput(state.account);
     elTicker.value = state.ticker;
-    elEntry.value = state.entry;
-    elStopPct.value = state.stopPct;
+    elEntry.value = fmtCommaInput(state.entry);
+    elStopPct.value = fmtCommaInput(state.stopPct);
   };
 
   /* ============================================================
@@ -1654,10 +1833,10 @@
   };
 
   function calcCore() {
-    const acc = parseFloat(state.account) || (state.cur === 'KRW' ? 100000000 : 70000);
+    const acc = parseNum(state.account) || (state.cur === 'KRW' ? 100000000 : 70000);
     const isDemoAcc = !state.account;
-    const entry = parseFloat(state.entry) || 0;
-    const stopPct = parseFloat(state.stopPct) || 0;
+    const entry = parseNum(state.entry) || 0;
+    const stopPct = parseNum(state.stopPct) || 0;
     const unitFactor = state.unit / 5;
     const regimeFactor = state.regime === 'bear' ? 0 : (state.regime === 'neutral' ? 0.5 : 1);
     const effRiskAmt = acc * (state.risk / 100) * unitFactor * regimeFactor;
@@ -1684,8 +1863,8 @@
     { r: 1, act: '관망 · 조기익절 금지', cls: 'warn' },
     { r: 2, act: '관망 · 홀딩', cls: 'warn' },
     { r: 3, act: '절반 익절 · 본전 스톱', cls: 'ok', hl: true },
-    { r: 4, act: '잔여 홀딩', cls: 'ok' },
-    { r: 5, act: '추세 홀딩 (5/10일선)', cls: 'ok' }
+    { r: 4, act: '잔여 홀딩 · 50일선', cls: 'ok' },
+    { r: 6, act: '잔량 익절 · 50일선', cls: 'ok' }
   ];
 
   function renderScenario(c) {
@@ -1723,9 +1902,9 @@
 
   function updateCustomReturn() {
     const out = $('ret-custom-out');
-    const v = parseFloat(elRetCustom.value);
-    const entry = parseFloat(state.entry) || 0;
-    const stopPct = parseFloat(state.stopPct) || 0;
+    const v = parseNum(elRetCustom.value);
+    const entry = parseNum(state.entry) || 0;
+    const stopPct = parseNum(state.stopPct) || 0;
     if (!(entry > 0 && stopPct > 0)) {
       out.textContent = '진입가와 손절폭을 입력하면 임의 수익률의 가격과 R배수를 계산해 드려요.';
       return;
@@ -1741,7 +1920,8 @@
     const total = c.qty > 0 ? perShare * c.qty : null;
     let action;
     if (r <= -1) action = '손절 구간 · 규칙대로 청산';
-    else if (r >= 5) action = '+5R 이상 · 잔여 추세 홀딩';
+    else if (r >= 6) action = '+6R 이상 · 잔량 전량 익절 (또는 50일선 종가 이탈)';
+    else if (r >= 5) action = '+5R 이상 · 잔량 홀딩 (+6R 목표 / 50일선)';
     else if (r >= 3) action = '+3R 이상 · 절반 익절 & 본전 스톱';
     else if (r >= 1) action = '홀딩 구간 · 조기익절 금지';
     else if (r >= 0) action = '본전권 · 손절가 유지';
@@ -1797,14 +1977,14 @@
       $('lv-2r-p').textContent = '+' + (stopPct * 2).toFixed(1) + '% (+2R)';
       $('lv-3r').textContent = fmtPrice(entry + sd * 3);
       $('lv-3r-p').textContent = '+' + (stopPct * 3).toFixed(1) + '% (+3R 절반 익절)';
-      $('lv-5r').textContent = fmtPrice(entry + sd * 5);
-      $('lv-5r-p').textContent = '+' + (stopPct * 5).toFixed(1) + '% (+5R)';
+      $('lv-6r').textContent = fmtPrice(entry + sd * 6);
+      $('lv-6r-p').textContent = '+' + (stopPct * 6).toFixed(1) + '% (+6R 잔량 익절)';
       $('hl-stop').textContent = fmtPrice(entry - sd);
       $('hl-entry').textContent = fmtPrice(entry);
       $('hl-3r').textContent = fmtPrice(entry + sd * 3);
-      $('hl-5r').textContent = fmtPrice(entry + sd * 5);
+      $('hl-6r').textContent = fmtPrice(entry + sd * 6);
     } else {
-      ['lv-stop', 'lv-2r', 'lv-3r', 'lv-5r', 'lv-stop-p', 'lv-2r-p', 'lv-3r-p', 'lv-5r-p', 'hl-stop', 'hl-entry', 'hl-3r', 'hl-5r'].forEach(function (id) {
+      ['lv-stop', 'lv-2r', 'lv-3r', 'lv-6r', 'lv-stop-p', 'lv-2r-p', 'lv-3r-p', 'lv-6r-p', 'hl-stop', 'hl-entry', 'hl-3r', 'hl-6r'].forEach(function (id) {
         $(id).textContent = '-';
       });
     }
@@ -1829,7 +2009,7 @@
       sumEl.textContent = '+3R 도달 시 ' + halfQty.toLocaleString('ko-KR') + '주 익절 + 남은 ' + restQty.toLocaleString('ko-KR')
         + '주 손절선을 본전(' + fmtPrice(entry) + ')으로 올려 추세 끝까지 가져가세요.';
     } else {
-      sumEl.textContent = '진입가와 손절폭(%)을 입력하면 수량과 1R~5R 목표가가 바로 계산됩니다.';
+      sumEl.textContent = '진입가와 손절폭(%)을 입력하면 수량과 1R~6R 목표가가 바로 계산됩니다.';
     }
 
     // pyramid
@@ -1850,9 +2030,9 @@
   const syncCurUI = function () {
     curKrw.classList.toggle('active', state.cur === 'KRW');
     curUsd.classList.toggle('active', state.cur === 'USD');
-    elAcc.placeholder = state.cur === 'KRW' ? '예: 100000000' : '예: 70000';
-    elEntry.placeholder = state.cur === 'KRW' ? '예: 100000' : '예: 500';
-    $('p-entry').placeholder = state.cur === 'KRW' ? '예: 100000' : '예: 500';
+    elAcc.placeholder = state.cur === 'KRW' ? '예: 100,000,000' : '예: 70,000';
+    elEntry.placeholder = state.cur === 'KRW' ? '예: 100,000' : '예: 500';
+    $('p-entry').placeholder = state.cur === 'KRW' ? '예: 100,000' : '예: 500';
     $('p-cur').placeholder = state.cur === 'KRW' ? '비우면 진입가' : '비우면 진입가';
   };
   curKrw.addEventListener('click', function () {
@@ -1888,39 +2068,54 @@
   Array.prototype.forEach.call(document.querySelectorAll('#stop-presets .chip'), function (b) {
     b.addEventListener('click', function () {
       state.stopPct = b.dataset.stop;
-      elStopPct.value = state.stopPct;
+      elStopPct.value = fmtCommaInput(state.stopPct);
       lsSet(K.stopPct, state.stopPct);
       renderCalc();
     });
   });
 
-  elAcc.addEventListener('input', function () { state.account = elAcc.value; lsSet(K.account, elAcc.value); renderCalc(); });
-  elTicker.addEventListener('input', function () { state.ticker = elTicker.value; lsSet(K.ticker, elTicker.value); renderCalc(); });
-  elEntry.addEventListener('input', function () { state.entry = elEntry.value; lsSet(K.entry, elEntry.value); renderCalc(); });
-  elStopPct.addEventListener('input', function () {
-    state.stopPct = elStopPct.value;
-    lsSet(K.stopPct, elStopPct.value);
+  elAcc.addEventListener('input', function () {
+    applyCommaCaret(elAcc);
+    state.account = stripComma(elAcc.value);
+    lsSet(K.account, state.account);
     renderCalc();
   });
-  elRetCustom.addEventListener('input', updateCustomReturn);
+  elTicker.addEventListener('input', function () { state.ticker = elTicker.value; lsSet(K.ticker, elTicker.value); renderCalc(); });
+  elEntry.addEventListener('input', function () {
+    applyCommaCaret(elEntry);
+    state.entry = stripComma(elEntry.value);
+    lsSet(K.entry, state.entry);
+    renderCalc();
+  });
+  elStopPct.addEventListener('input', function () {
+    applyCommaCaret(elStopPct);
+    state.stopPct = stripComma(elStopPct.value);
+    lsSet(K.stopPct, state.stopPct);
+    renderCalc();
+  });
+  elRetCustom.addEventListener('input', function () {
+    applyCommaCaret(elRetCustom);
+    updateCustomReturn();
+  });
 
   // ATR helper
   const elAtr = $('in-atr');
   const elAtrOut = $('out-atr-stop');
   elAtr.addEventListener('input', function () {
-    const v = parseFloat(elAtr.value);
-    if (v > 0) elAtrOut.textContent = '−' + (v * 1.5).toFixed(1) + '%';
+    applyCommaCaret(elAtr);
+    const v = parseNum(elAtr.value);
+    if (v > 0) elAtrOut.textContent = '−' + clamp(v * 1.5, 5, 10).toFixed(1) + '%';
     else elAtrOut.textContent = '-';
   });
   $('btn-apply-atr').addEventListener('click', function () {
-    const v = parseFloat(elAtr.value);
+    const v = parseNum(elAtr.value);
     if (v > 0) {
-      const res = (v * 1.5).toFixed(1);
+      const res = clamp(v * 1.5, 5, 10).toFixed(1);
       state.stopPct = res;
-      elStopPct.value = res;
+      elStopPct.value = fmtCommaInput(res);
       lsSet(K.stopPct, res);
       renderCalc();
-      toast('ATR × 1.5 = −' + res + '%를 손절폭에 적용했어요.');
+      toast('ATR × 1.5 = −' + res + '% (5~10% 클램프)를 손절폭에 적용했어요.');
     } else {
       toast('ATR14 값을 먼저 입력해 주세요.');
     }
@@ -1949,13 +2144,13 @@
 
   $('btn-to-journal').addEventListener('click', function () {
     const ticker = elTicker.value.trim();
-    const entry = parseFloat(elEntry.value);
-    const stopPct = parseFloat(elStopPct.value);
+    const entry = parseNum(elEntry.value);
+    const stopPct = parseNum(elStopPct.value);
     clearDraft();
     $('j-ticker').value = ticker;
     $('j-date').value = todayStr();
-    $('j-entry').value = elEntry.value;
-    $('j-stop').value = elStopPct.value || '8';
+    $('j-entry').value = fmtCommaInput(elEntry.value);
+    $('j-stop').value = fmtCommaInput(elStopPct.value || '8');
     $('j-exit').value = '';
     if (entry > 0 && stopPct > 0) {
       const c = calcCore();
@@ -1974,8 +2169,8 @@
 
   $('btn-to-position').addEventListener('click', function () {
     const ticker = elTicker.value.trim();
-    const entry = parseFloat(elEntry.value);
-    const stopPct = parseFloat(elStopPct.value);
+    const entry = parseNum(elEntry.value);
+    const stopPct = parseNum(elStopPct.value);
     const c = calcCore();
     if (!ticker) { toast('종목명 / 티커를 먼저 입력해 주세요.'); elTicker.focus(); return; }
     if (!(entry > 0)) { toast('진입가를 입력해 주세요.'); elEntry.focus(); return; }
@@ -2054,7 +2249,8 @@
     if (m.r <= -1) return { cls: 'bad', text: '−1R 손절 구간 · 규칙대로 전량 청산' };
     if (be && m.curPrice <= m.entry && m.r < 0) return { cls: 'warn', text: '본전 스톱 도달 · 보호 청산' };
     if (m.r < -0.5) return { cls: 'warn', text: '손절가 접근 중 · 계획 손절 준비' };
-    if (m.r >= 5) return { cls: 'ok', text: '+5R 달성! 잔여 물량 추세 홀딩 (5/10일선 대응)' };
+    if (m.r >= 6) return { cls: 'ok', text: '+6R 달성! 잔량 전량 익절 구간 (또는 50일선 종가 이탈)' };
+    if (m.r >= 5) return { cls: 'ok', text: '+5R 달성 · 잔량 홀딩 (+6R 목표 / 50일선 종가)' };
     if (m.r >= 3) {
       if (half && be) return { cls: 'ok', text: '+3R+ 달성 · 절반 익절·본전 스톱 완료 · 잔여 홀딩' };
       if (half) return { cls: 'warn', text: '+3R+ 달성 · 절반 익절 완료 · 본전 스톱 상향 필요' };
@@ -2068,12 +2264,12 @@
   }
 
   function gaugeHTML(m) {
-    const pct = clamp(((m.r + 1) / 6) * 100, 0, 100);
+    const pct = clamp(((m.r + 1) / 7) * 100, 0, 100);
     return '<div class="g-track">'
       + '<span class="g-zone z-loss"></span><span class="g-zone z-hold"></span><span class="g-zone z-take"></span>'
       + '<span class="g-dot" style="left:' + pct.toFixed(1) + '%"></span>'
       + '</div>'
-      + '<div class="g-labels"><span style="left:0">−1R</span><span style="left:16.7%">0</span><span style="left:66.7%">+3R</span><span style="left:100%">+5R</span></div>';
+      + '<div class="g-labels"><span style="left:0">−1R</span><span style="left:14.3%">0</span><span style="left:57.1%">+3R</span><span style="left:100%">+6R</span></div>';
   }
 
   function posCardHTML(p) {
@@ -2105,10 +2301,10 @@
       + '<div class="pos-gauge" data-out="gauge"></div>'
       + '<div class="pill pos-status info" data-out="status">-</div>'
       + '<div class="pos-fields">'
-      +   '<label class="pf"><span>현재가</span><input type="number" inputmode="decimal" step="any" autocomplete="off" data-f="current" value="' + numAttr(p.current) + '"></label>'
-      +   '<label class="pf"><span>진입가</span><input type="number" inputmode="decimal" step="any" autocomplete="off" data-f="entry" value="' + numAttr(p.entry) + '"></label>'
-      +   '<label class="pf"><span>수량 (주)</span><input type="number" inputmode="decimal" step="any" autocomplete="off" data-f="qty" value="' + numAttr(p.qty) + '"></label>'
-      +   '<label class="pf"><span>손절 %</span><input type="number" inputmode="decimal" step="0.1" autocomplete="off" data-f="stopPct" value="' + numAttr(p.stopPct) + '"></label>'
+      +   '<label class="pf"><span>현재가</span><input type="text" inputmode="decimal" autocomplete="off" data-f="current" value="' + fmtCommaInput(numAttr(p.current)) + '"></label>'
+      +   '<label class="pf"><span>진입가</span><input type="text" inputmode="decimal" autocomplete="off" data-f="entry" value="' + fmtCommaInput(numAttr(p.entry)) + '"></label>'
+      +   '<label class="pf"><span>수량 (주)</span><input type="text" inputmode="decimal" autocomplete="off" data-f="qty" value="' + fmtCommaInput(numAttr(p.qty)) + '"></label>'
+      +   '<label class="pf"><span>손절 %</span><input type="text" inputmode="decimal" autocomplete="off" data-f="stopPct" value="' + fmtCommaInput(numAttr(p.stopPct)) + '"></label>'
       + '</div>'
       + '<div class="pos-checks">'
       +   '<button type="button" class="tick" data-act="be" aria-pressed="false"><span class="cb">✓</span>본전 스톱 완료</button>'
@@ -2219,6 +2415,7 @@
       if (empty) empty.hidden = false;
       posFocusKey = null;
       updateBackupMeta();
+      updatePosBaseline();
       return;
     }
     if (empty) empty.hidden = true;
@@ -2236,6 +2433,7 @@
       posFocusKey = null;
     }
     updateBackupMeta();
+    updatePosBaseline();
   }
 
   function closePosToJournal(key, p) {
@@ -2243,9 +2441,9 @@
     pendingClosePosKey = key;
     $('j-ticker').value = p.ticker || '';
     $('j-date').value = todayStr();
-    $('j-entry').value = numStr(p.entry);
-    $('j-exit').value = m.curPrice > 0 ? numStr(m.curPrice) : '';
-    $('j-stop').value = numStr(p.stopPct || 8);
+    $('j-entry').value = fmtCommaInput(numStr(p.entry));
+    $('j-exit').value = m.curPrice > 0 ? fmtCommaInput(numStr(m.curPrice)) : '';
+    $('j-stop').value = fmtCommaInput(numStr(p.stopPct || 8));
     state.obey = '1';
     syncChips('#j-rule-chips .chip', 'obey', state.obey);
     $('j-memo').value = '포지션 청산 · ' + fmtSigned(m.r, 2) + 'R · 절반 익절 ' + (p.halfDone ? '✓' : '✗') + ' · 본전 스톱 ' + (p.beDone ? '✓' : '✗');
@@ -2269,7 +2467,8 @@
     const p = readPos(key);
     if (!p) return;
     const f = input.dataset.f;
-    const val = parseFloat(input.value);
+    applyCommaCaret(input);
+    const val = parseNum(input.value);
     p[f] = Number.isFinite(val) ? val : 0;
     savePos(p);
     updatePosCard(key);
@@ -2308,12 +2507,17 @@
     }
   });
 
+  ['p-entry', 'p-qty', 'p-stop', 'p-cur'].forEach(function (id) {
+    const el = $(id);
+    if (el) el.addEventListener('input', function () { applyCommaCaret(el); });
+  });
+
   $('btn-add-pos').addEventListener('click', function () {
     const ticker = $('p-ticker').value.trim();
-    const entry = parseFloat($('p-entry').value);
-    const qty = parseFloat($('p-qty').value);
-    const stopPct = parseFloat($('p-stop').value);
-    const curV = parseFloat($('p-cur').value);
+    const entry = parseNum($('p-entry').value);
+    const qty = parseNum($('p-qty').value);
+    const stopPct = parseNum($('p-stop').value);
+    const curV = parseNum($('p-cur').value);
     if (!ticker) { toast('종목명을 입력해 주세요.'); $('p-ticker').focus(); return; }
     if (!(entry > 0)) { toast('진입가를 입력해 주세요.'); $('p-entry').focus(); return; }
     if (!(qty > 0)) { toast('수량을 입력해 주세요.'); $('p-qty').focus(); return; }
@@ -2335,16 +2539,16 @@
      ============================================================ */
   const CHECK_ITEMS = {
     filter: [
-      { id: 'c_regime', t: '시장 지수가 이평선 위다', h: 'QQQ > 200일선 (국내: 코스피 > 60일선)' },
+      { id: 'c_regime', t: '시장 지수가 200일선 위다', h: 'SPY / KODEX 200 종가 > 200일선 (분산일은 차단 X, 온도계로만)' },
       { id: 'c_weekly', t: '주봉이 우상향 추세다 (Stage 2)', h: '30주선 위 & 기울기 상승. 하락 중 단기 반등 제외' },
       { id: 'c_rs', t: '시장 대비 상대강도(RS)가 상위권이다', h: '최근 12개월 수익률 상위 30% 수준' },
       { id: 'c_ind', t: '같은 섹터 동반 상승이 있다 (인더스트리 액션)', h: '혼자 오르는 개별주보다 섹터 전체 수급 확인' }
     ],
     entry: [
-      { id: 'c_base', t: '건전한 조정(변동성 수축)을 거쳤다', h: '직전 상승분의 50% 이하 반납 · 거래량 감소' },
+      { id: 'c_base', t: 'Stage 2 정배열 · 200일선 우상향이다', h: '종가 > 50일선 > 200일선, 200일선 > 20거래일 전' },
       { id: 'c_vol', t: '돌파일 거래량이 평소 대비 1.5~2배 이상', h: '가격만 오른 가짜 돌파 걸러내기' },
-      { id: 'c_chase', t: '피벗 대비 +5% 이내 진입이다', h: '이미 멀리 날아간 종목 추격 금지' },
-      { id: 'c_stop', t: '손절폭이 5~10% 안이고 계산기로 수량 확정', h: '너무 짧으면 휩소, 10% 초과면 패스' }
+      { id: 'c_chase', t: '직전 20일 고가를 돌파했고 피벗 대비 +5% 이내다', h: '이미 멀리 날아간 종목 추격 금지 · 돌파 전이면 상승 대기' },
+      { id: 'c_stop', t: '손절폭이 −8% 또는 ATR14×1.5(5~10%)이고 계산기로 수량 확정', h: '−5% 이하 금지 · 10% 초과면 패스' }
     ],
     mind: [
       { id: 'c_order', t: '체결 직후 손절 예약주문을 바로 건다', h: '장중 "조금만 더 보자" 원천 차단' },
@@ -2445,12 +2649,17 @@
     return (exit - entry) / riskPerShare;
   }
   function updateJournalPreview() {
-    const r = calcR(parseFloat(jEntry.value), parseFloat(jExit.value), parseFloat(jStop.value));
+    const r = calcR(parseNum(jEntry.value), parseNum(jExit.value), parseNum(jStop.value));
     if (r === null) { jPreview.textContent = '-'; jPreview.style.color = ''; return; }
     jPreview.textContent = (r >= 0 ? '+' : '−') + Math.abs(r).toFixed(2) + 'R';
     jPreview.style.color = r >= 0 ? 'var(--rise)' : 'var(--fall)';
   }
-  [jEntry, jExit, jStop].forEach(function (el) { el.addEventListener('input', updateJournalPreview); });
+  [jEntry, jExit, jStop].forEach(function (el) {
+    el.addEventListener('input', function () {
+      applyCommaCaret(el);
+      updateJournalPreview();
+    });
+  });
 
   function isObey(l) { return l.obey === 1 || l.obey === '1' || l.obey === true; }
 
@@ -2624,9 +2833,9 @@
 
   $('btn-add-log').addEventListener('click', function () {
     const ticker = jTicker.value.trim();
-    const entry = parseFloat(jEntry.value);
-    const exit = parseFloat(jExit.value);
-    const stopPct = parseFloat(jStop.value);
+    const entry = parseNum(jEntry.value);
+    const exit = parseNum(jExit.value);
+    const stopPct = parseNum(jStop.value);
     const r = calcR(entry, exit, stopPct);
     if (!ticker || r === null) {
       jPreview.textContent = '입력 확인';
@@ -3288,6 +3497,297 @@
   });
 
   /* ============================================================
+     Signals tab (signals.json · GitHub Actions daily update)
+     ============================================================ */
+  let SIGNALS_DATA = null;
+  let sigFilter = 'all';
+  let sigLoading = false;
+
+  const SIGNAL_STATUS_RANK = { BUY_SIGNAL: 0, STAGE2_WAIT: 1, CAUTION_MA50: 2, BEAR_SKIP: 3 };
+  const SIGNAL_STATUS_CLASS = { BUY_SIGNAL: 'ok', STAGE2_WAIT: 'info', CAUTION_MA50: 'warn', BEAR_SKIP: 'bad' };
+  const GROUP_RANK = { US_ETF: 0, US_MEGA: 1, KR_ETF: 2 };
+
+  const fmtSigPrice = function (n, currency) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return '-';
+    if (currency === 'USD') {
+      const dec = Math.abs(v) < 10 ? 3 : 2;
+      return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: dec });
+    }
+    return Math.round(v).toLocaleString('ko-KR') + '원';
+  };
+  const fmtSigPct = function (v, digits) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '-';
+    return (n > 0 ? '+' : (n < 0 ? '−' : '')) + Math.abs(n).toFixed(digits === undefined ? 1 : digits) + '%';
+  };
+  const sigPctClass = function (v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '';
+    return n > 0 ? 'ok' : (n < 0 ? 'bad' : '');
+  };
+  const ddPillClass = function (st) {
+    return st === 'healthy' ? 'ok' : (st === 'danger' ? 'bad' : 'warn');
+  };
+
+  function setSignalsLoadingUI() {
+    const hb = $('sig-hero-badge');
+    if (hb) { hb.className = 'hero-badge'; hb.textContent = '불러오는 중…'; }
+    $('sig-updated').textContent = 'signals.json 불러오는 중…';
+    $('sig-empty').hidden = false;
+    $('sig-empty-title').textContent = '오늘 신호를 불러오는 중이에요';
+    $('sig-empty-text').textContent = 'signals.json을 불러오면 시장 온도계와 종목별 신호가 표시됩니다.';
+  }
+
+  function showSignalsError() {
+    if (SIGNALS_DATA) {
+      toast('최신 신호를 불러오지 못해 이전 데이터를 표시합니다.');
+      return;
+    }
+    const hb = $('sig-hero-badge');
+    hb.className = 'hero-badge bad';
+    hb.textContent = '불러오기 실패';
+    $('sig-updated').textContent = 'signals.json 연결 실패';
+    $('sig-buy-count').textContent = '–';
+    $('sig-hero-note').textContent = '오늘 신호를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침을 눌러 주세요. (신호 파일은 매일 아침 07:45 KST에 자동 갱신됩니다.)';
+    $('sig-market-grid').innerHTML = '';
+    $('sig-list').innerHTML = '';
+    $('sig-empty').hidden = false;
+    $('sig-empty-title').textContent = '오늘 신호를 불러오지 못했어요';
+    $('sig-empty-text').textContent = '인터넷 연결을 확인하고 다시 불러와 주세요. 연결되면 잠시 후 자동으로 갱신된 signals.json을 다시 받아옵니다.';
+  }
+
+  function renderMarket(data) {
+    const host = $('sig-market-grid');
+    let html = '';
+    (data.market || []).forEach(function (m) {
+      const above = !!m.above_sma200;
+      const dd = m.dist_days || { count: 0, status: 'healthy', label: '건강', desc: '' };
+      const ddText = '분산일 ' + dd.count + '회 · ' + (dd.label || '') + (dd.desc ? ' — ' + dd.desc : '');
+      html += '<div class="mkt-item" data-mkt="' + escapeHtml(m.ticker) + '">'
+        + '<div class="mkt-head"><span class="mkt-name">' + escapeHtml(m.name || m.ticker) + '</span>'
+        + '<span class="pill ' + (above ? 'ok' : 'bad') + '">' + (above ? '200일선 위' : '200일선 아래') + '</span></div>'
+        + '<div class="mkt-price">' + fmtSigPrice(m.price, m.currency) + '</div>'
+        + '<div class="mkt-badges"><span class="pill ' + ddPillClass(dd.status) + '">' + escapeHtml(ddText) + '</span></div>'
+        + '<div class="mkt-sub">200일선 ' + fmtSigPrice(m.sma200, m.currency) + ' 대비 ' + fmtSigPct(m.dist_ma200_pct)
+        + (m.sma200_rising ? ' · 200일선 상승' : ' · 200일선 하락') + ' · 기준일 ' + escapeHtml(m.as_of || '') + '</div>'
+        + '</div>';
+    });
+    host.innerHTML = html;
+  }
+
+  function signalCardHTML(s) {
+    const cur = s.currency;
+    const lv = s.levels_recommended || {};
+    const fixed = s.levels_fixed8 || {};
+    const atr = s.levels_atr15 || {};
+    const statusCls = SIGNAL_STATUS_CLASS[s.status] || 'info';
+    const stCard = s.status === 'BUY_SIGNAL' ? ' st-buy' : '';
+    const toBrk = Number(s.to_breakout_pct);
+    let brkVal, brkCls, brkSub;
+    if (s.status === 'BUY_SIGNAL') {
+      brkVal = '돌파 완료';
+      brkCls = 'ok';
+      brkSub = '돌파가 ' + fmtSigPrice(s.high20_prev, cur) + ' 대비 ' + fmtSigPct(-toBrk) + ' 위';
+    } else {
+      brkVal = '돌파까지 ' + fmtSigPct(Math.max(0, toBrk));
+      brkCls = (Number.isFinite(toBrk) && toBrk <= 2) ? 'warn' : '';
+      brkSub = '직전 20일 고가 ' + fmtSigPrice(s.high20_prev, cur);
+    }
+    const entrySub = s.status === 'STAGE2_WAIT' ? '20일 돌파가 기준' : '최신 종가 기준';
+    const chg = Number(s.change_pct);
+    const chgHtml = Number.isFinite(chg)
+      ? '<div class="sig-change ' + (chg >= 0 ? 'up' : 'down') + '">' + fmtSigPct(chg, 2) + ' 전일 대비</div>'
+      : '';
+    const baseName = String(s.name || s.ticker).split(' · ')[0];
+    return '<article class="sig-card' + stCard + '" data-ticker="' + escapeHtml(s.ticker) + '">'
+      + '<div class="sig-head">'
+      +   '<div class="sig-id"><div class="sig-ticker">' + escapeHtml(baseName) + '</div>'
+      +   '<div class="sig-name">' + escapeHtml(s.name || '') + ' · ' + escapeHtml(s.group_label || '') + ' · ' + escapeHtml(s.as_of || '') + ' 종가</div></div>'
+      +   '<span class="pill ' + statusCls + ' sig-status">' + escapeHtml(s.status_label || '') + '</span>'
+      + '</div>'
+      + '<div class="sig-price-row"><div class="sig-price">' + fmtSigPrice(s.price, cur) + '</div>' + chgHtml + '</div>'
+      + '<div class="sig-metrics">'
+      +   '<div class="sig-metric"><div class="k">20일 고가 돌파</div><div class="v ' + brkCls + '">' + brkVal + '</div><div class="s">' + brkSub + '</div></div>'
+      +   '<div class="sig-metric"><div class="k">50일선 거리</div><div class="v ' + sigPctClass(s.dist_ma50_pct) + '">' + fmtSigPct(s.dist_ma50_pct) + '</div><div class="s">50일선 ' + fmtSigPrice(s.sma50, cur) + '</div></div>'
+      +   '<div class="sig-metric"><div class="k">200일선 거리</div><div class="v ' + sigPctClass(s.dist_ma200_pct) + '">' + fmtSigPct(s.dist_ma200_pct) + '</div><div class="s">200일선 ' + fmtSigPrice(s.sma200, cur) + (s.sma200_rising ? ' · 상승' : ' · 하락') + '</div></div>'
+      +   '<div class="sig-metric"><div class="k">추천 진입가</div><div class="v">' + fmtSigPrice(s.suggest_entry, cur) + '</div><div class="s">' + entrySub + '</div></div>'
+      + '</div>'
+      + '<div class="sig-levels">'
+      +   '<div class="sig-level"><span class="l-k"><i class="dot bad"></i>손절가</span><span class="l-v">' + fmtSigPrice(lv.stop_price, cur)
+      +     '<small>추천 ' + escapeHtml(s.stop_basis || '') + ' −' + Number(s.stop_recommended_pct).toFixed(1) + '% · 고정 −8% ' + fmtSigPrice(fixed.stop_price, cur) + ' · ATR×1.5 −' + Number(s.stop_atr_pct).toFixed(1) + '% ' + fmtSigPrice(atr.stop_price, cur) + '</small></span></div>'
+      +   '<div class="sig-level tp3"><span class="l-k"><i class="dot ok"></i>+3R 목표</span><span class="l-v">' + fmtSigPrice(lv.target_3r, cur) + '<small>+' + Number(lv.target_3r_pct).toFixed(1) + '% · 절반 익절 + 본전 스톱</small></span></div>'
+      +   '<div class="sig-level tp6"><span class="l-k"><i class="dot info"></i>+6R 목표</span><span class="l-v">' + fmtSigPrice(lv.target_6r, cur) + '<small>+' + Number(lv.target_6r_pct).toFixed(1) + '% · 잔량 익절 / 50일선 종가 이탈</small></span></div>'
+      + '</div>'
+      + '<button type="button" class="btn ghost sm sig-calc-btn" data-sig-calc="' + escapeHtml(s.ticker) + '">계산기로 보내기</button>'
+      + '</article>';
+  }
+
+  function renderSignalList() {
+    if (!SIGNALS_DATA) return;
+    const all = SIGNALS_DATA.signals || [];
+    const list = all.filter(function (s) {
+      if (sigFilter === 'all') return true;
+      if (sigFilter === 'BUY_SIGNAL') return s.status === 'BUY_SIGNAL';
+      return s.group === sigFilter;
+    }).slice().sort(function (a, b) {
+      const ra = (SIGNAL_STATUS_RANK[a.status] === undefined ? 9 : SIGNAL_STATUS_RANK[a.status]);
+      const rb = (SIGNAL_STATUS_RANK[b.status] === undefined ? 9 : SIGNAL_STATUS_RANK[b.status]);
+      if (ra !== rb) return ra - rb;
+      return (GROUP_RANK[a.group] === undefined ? 9 : GROUP_RANK[a.group]) - (GROUP_RANK[b.group] === undefined ? 9 : GROUP_RANK[b.group]);
+    });
+    const host = $('sig-list');
+    const empty = $('sig-empty');
+    if (!list.length) {
+      host.innerHTML = '';
+      empty.hidden = false;
+      $('sig-empty-title').textContent = '조건에 맞는 신호가 없어요';
+      $('sig-empty-text').textContent = sigFilter === 'BUY_SIGNAL'
+        ? '오늘은 20일 고가를 돌파한 종목이 없습니다. 다른 필터에서 상승 대기 종목을 확인해 보세요.'
+        : '다른 필터를 선택해 보세요.';
+      return;
+    }
+    empty.hidden = true;
+    let html = '';
+    list.forEach(function (s) { html += signalCardHTML(s); });
+    host.innerHTML = html;
+  }
+
+  function renderSignals() {
+    const data = SIGNALS_DATA;
+    if (!data) return;
+    const counts = data.counts || {};
+    const buy = Number(counts.BUY_SIGNAL) || 0;
+    const wait = Number(counts.STAGE2_WAIT) || 0;
+    const caution = Number(counts.CAUTION_MA50) || 0;
+    const bear = Number(counts.BEAR_SKIP) || 0;
+    $('sig-hero-label').textContent = '오늘의 추세 신호 · ' + (data.strategy || '깡토×올투 3R 돌파');
+    const hb = $('sig-hero-badge');
+    hb.className = 'hero-badge ' + (buy > 0 ? 'ok' : 'warn');
+    hb.textContent = '돌파 ' + buy + '개 · 대기 ' + wait + '개';
+    $('sig-buy-count').textContent = String(buy);
+    const gen = String(data.generated_at || '').replace('T', ' ');
+    $('sig-updated').innerHTML = '기준일 ' + escapeHtml(data.latest_trading_date || '') + '<br>갱신 ' + escapeHtml(gen.slice(0, 16)) + ' KST';
+    const parts = (data.market || []).map(function (m) {
+      const base = String(m.name || m.ticker).split(' · ')[0];
+      return base + ' ' + (m.above_sma200 ? '200일선 위' : '200일선 아래');
+    });
+    $('sig-hero-note').textContent = (parts.length ? parts.join(' · ') + ' — ' : '')
+      + '돌파 ' + buy + ' · 상승 대기 ' + wait + ' · 50일선 이탈 ' + caution + ' · 관망 ' + bear + '. 분산일은 배지로만 표시합니다.';
+    renderMarket(data);
+    renderSignalList();
+  }
+
+  function loadSignals(isManual) {
+    if (sigLoading) return;
+    sigLoading = true;
+    const btn = $('btn-sig-refresh');
+    if (btn) btn.disabled = true;
+    if (!SIGNALS_DATA) setSignalsLoadingUI();
+    fetch('signals.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http_' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.signals) || !Array.isArray(data.market)) throw new Error('bad_shape');
+        SIGNALS_DATA = data;
+        renderSignals();
+        updatePosBaseline();
+        if (isManual) toast('오늘 신호를 새로 불러왔어요 · 기준일 ' + (data.latest_trading_date || ''));
+      })
+      .catch(function () {
+        showSignalsError();
+        if (isManual) toast('신호를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+      })
+      .then(function () {
+        sigLoading = false;
+        if (btn) btn.disabled = false;
+      });
+  }
+
+  function findSignalForTicker(t) {
+    if (!SIGNALS_DATA || !t) return null;
+    const q = String(t).trim().toUpperCase();
+    const list = SIGNALS_DATA.signals || [];
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      const base = String(s.name || '').split(' · ')[0].trim().toUpperCase();
+      if (String(s.ticker || '').toUpperCase() === q || base === q || String(s.name || '').toUpperCase() === q) return s;
+    }
+    return null;
+  }
+
+  function updatePosBaseline() {
+    if (!$('pos-6r-price')) return;
+    const list = readPositions();
+    const p = list[0];
+    if (!p) {
+      $('pos-6r-price').textContent = '-';
+      $('pos-6r-sub').textContent = '포지션을 추가하면 자동 계산';
+      $('pos-ma50-ref').textContent = '-';
+      $('pos-ma50-sub').textContent = '신호 탭의 종목별 50일선 확인';
+      return;
+    }
+    const entry = Number(p.entry) || 0;
+    const stopPct = Number(p.stopPct) || 0;
+    const cur = p.cur || state.cur;
+    if (entry > 0 && stopPct > 0) {
+      const target6 = entry * (1 + (stopPct / 100) * 6);
+      $('pos-6r-price').textContent = fmtPrice(target6, cur);
+      $('pos-6r-sub').textContent = (p.ticker || '종목') + ' · 진입 ' + fmtPrice(entry, cur) + ' · −' + fmtNum(stopPct) + '%';
+    } else {
+      $('pos-6r-price').textContent = '-';
+      $('pos-6r-sub').textContent = '진입가·손절폭을 확인해 주세요';
+    }
+    const sig = findSignalForTicker(p.ticker);
+    if (sig) {
+      const above = Number(sig.price) >= Number(sig.sma50);
+      $('pos-ma50-ref').textContent = fmtSigPrice(sig.sma50, sig.currency);
+      $('pos-ma50-sub').textContent = '종가 ' + fmtSigPrice(sig.price, sig.currency) + ' · ' + (above ? '50일선 위' : '50일선 아래 (청산 기준)') + ' · ' + sig.as_of;
+    } else {
+      $('pos-ma50-ref').textContent = '신호 탭';
+      $('pos-ma50-sub').textContent = '신호 목록에 없는 종목 · 50일선 직접 확인';
+    }
+  }
+
+  $('btn-sig-refresh').addEventListener('click', function () { loadSignals(true); });
+  $('btn-sig-empty-retry').addEventListener('click', function () { loadSignals(true); });
+  Array.prototype.forEach.call(document.querySelectorAll('#sig-filters .chip'), function (b) {
+    b.addEventListener('click', function () {
+      sigFilter = b.dataset.sigFilter;
+      Array.prototype.forEach.call(document.querySelectorAll('#sig-filters .chip'), function (x) {
+        x.classList.toggle('active', x === b);
+      });
+      renderSignalList();
+    });
+  });
+  $('sig-list').addEventListener('click', function (ev) {
+    const tgt = ev.target;
+    if (!tgt || !tgt.closest) return;
+    const btn = tgt.closest('[data-sig-calc]');
+    if (!btn || !SIGNALS_DATA) return;
+    const ticker = btn.dataset.sigCalc;
+    const sig = (SIGNALS_DATA.signals || []).filter(function (s) { return s.ticker === ticker; })[0];
+    if (!sig) return;
+    const displayTicker = String(sig.name || sig.ticker).split(' · ')[0];
+    state.cur = sig.currency === 'USD' ? 'USD' : 'KRW';
+    lsSet(K.cur, state.cur);
+    state.ticker = displayTicker;
+    lsSet(K.ticker, displayTicker);
+    state.entry = String(sig.suggest_entry);
+    lsSet(K.entry, state.entry);
+    state.stopPct = String(sig.stop_recommended_pct);
+    lsSet(K.stopPct, state.stopPct);
+    applyStateToInputs();
+    syncCurUI();
+    renderCalc();
+    renderPositions();
+    setTab('calc');
+    toast(displayTicker + ' · 진입가 ' + fmtSigPrice(sig.suggest_entry, sig.currency) + ' · 손절 −' + Number(sig.stop_recommended_pct).toFixed(1) + '%를 계산기에 넣었어요.');
+  });
+
+  /* ============================================================
      Init
      ============================================================ */
   loadState();
@@ -3305,6 +3805,7 @@
     if (savedTab && $('panel-' + savedTab)) setTab(savedTab, { keepScroll: true });
   } catch (e) {}
   initCloud();
+  loadSignals(false);
 })();
 </script>
 </body>
