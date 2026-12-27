@@ -3588,9 +3588,13 @@
     if (s.status === 'BUY_SIGNAL') {
       brkVal = '돌파 완료';
       brkCls = 'ok';
-      brkSub = '돌파가 ' + fmtSigPrice(s.high20_prev, cur) + ' 대비 ' + fmtSigPct(-toBrk) + ' 위';
+      brkSub = '돌파가 ' + fmtSigPrice(s.high20_prev, cur) + ' 대비 ' + fmtSigPct(-toBrk, 2) + ' 위';
+    } else if (Number.isFinite(toBrk) && toBrk <= 0) {
+      brkVal = '20일 고가 위';
+      brkCls = 'ok';
+      brkSub = '돌파가 ' + fmtSigPrice(s.high20_prev, cur) + ' 대비 ' + fmtSigPct(-toBrk, 2) + ' 위';
     } else {
-      brkVal = '돌파까지 ' + fmtSigPct(Math.max(0, toBrk));
+      brkVal = '돌파까지 ' + fmtSigPct(Math.max(0, toBrk), toBrk < 1 ? 2 : 1);
       brkCls = (Number.isFinite(toBrk) && toBrk <= 2) ? 'warn' : '';
       brkSub = '직전 20일 고가 ' + fmtSigPrice(s.high20_prev, cur);
     }
