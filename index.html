@@ -271,6 +271,7 @@
 
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn-row > * { flex: 1 1 150px; }
+  .btn-row.wide-btns > * { flex: 1 1 230px; }
   .btn-row.compact { justify-content: flex-end; }
   .btn-row.compact > * { flex: 0 0 auto; }
   .btn { border: 0; border-radius: var(--r-in); min-height: 46px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; text-align: center; transition: transform .1s ease, opacity .15s ease, box-shadow .15s ease, background .15s ease; }
@@ -905,7 +906,7 @@
         <span class="cond-chip"><b>유동성</b>평균 거래량 100만 주 이상</span>
         <span class="cond-chip"><b>모멘텀</b>13주 수익률 +</span>
       </div>
-      <div class="btn-row">
+      <div class="btn-row wide-btns">
         <a class="btn primary" id="btn-open-finviz" href="https://finviz.com/screener.ashx?v=111&amp;ft=4&amp;f=cap_largeover,ta_sma50_pa,ta_sma200_pa,ta_highlow52w_b0to10h,sh_relvol_o1,sh_avgvol_o1000,ta_perf_13wup&amp;o=-change" target="_blank" rel="noopener">Finviz 스크리너 열기 ↗</a>
         <button type="button" class="btn ghost" id="btn-copy-finviz">검색 조건 + 링크 복사</button>
       </div>
