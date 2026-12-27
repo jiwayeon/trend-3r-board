@@ -19,54 +19,72 @@
   if (p.get('resetpass') === '1') {
     try { localStorage.removeItem('t3r_cloud_pass'); } catch (e) {}
   }
+  var remote = {};
+  try { remote = JSON.parse(decodeURIComponent(p.get('remote') || '{}')); } catch (e) {}
+  window.__mockRemote = remote;
+  window.__mockPushed = [];
+  window.__mockCalls = [];
+  window.__mockFetch = function (url, opts) {
+    return new Promise(function (resolve) {
+      var name = String(url).split('/rpc/')[1];
+      var body = {};
+      try { body = JSON.parse((opts && opts.body) || '{}'); } catch (e) {}
+      window.__mockCalls.push(name);
+      setTimeout(function () {
+        if (p.get('mockfail') === '1') {
+          resolve(new Response(JSON.stringify({ code: 'PGRST202', message: 'Could not find the function public.' + name }), { status: 404, headers: { 'Content-Type': 'application/json' } }));
+          return;
+        }
+        if (body.p_pass !== (p.get('mockpass') || '1234')) {
+          resolve(new Response(JSON.stringify({ code: 'P0001', message: 'invalid_passcode' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
+          return;
+        }
+        if (name === 't3r_pull') {
+          resolve(new Response(JSON.stringify({ state: window.__mockRemote, updated_at: '2026-12-27T06:00:00Z' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        } else {
+          window.__mockPushed.push(body.p_state);
+          resolve(new Response(JSON.stringify({ ok: true, updated_at: '2026-12-27T06:00:00Z' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        }
+      }, 150);
+    });
+  };
+
   var f = document.createElement('iframe');
   f.id = 'frame';
   f.src = './index.html' + (p.get('cb') ? '?cb=' + p.get('cb') : '');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
-  f.addEventListener('load', function () {
+
+  function patchDoc() {
     try {
       var d = f.contentDocument;
       var s = d.createElement('style');
       s.textContent = 'html{scrollbar-width:none} ::-webkit-scrollbar{display:none;width:0;height:0}';
       d.head.appendChild(s);
     } catch (e) {}
-    if (p.get('mock') === '1') {
+  }
+
+  if (p.get('mock') === '1') {
+    f.addEventListener('load', function () {
+      patchDoc();
       try {
         var win = f.contentWindow;
-        var remote = {};
-        try { remote = JSON.parse(decodeURIComponent(p.get('remote') || '{}')); } catch (e) {}
-        win.__mockRemote = remote;
-        win.__mockPushed = [];
-        win.__mockCalls = [];
-        win.fetch = function (url, opts) {
-          return new Promise(function (resolve) {
-            var name = String(url).split('/rpc/')[1];
-            var body = {};
-            try { body = JSON.parse((opts && opts.body) || '{}'); } catch (e) {}
-            win.__mockCalls.push(name);
-            setTimeout(function () {
-              if (p.get('mockfail') === '1') {
-                resolve(new Response(JSON.stringify({ code: 'PGRST202', message: 'Could not find the function public.' + name }), { status: 404, headers: { 'Content-Type': 'application/json' } }));
-                return;
-              }
-              if (body.p_pass !== (p.get('mockpass') || '1234')) {
-                resolve(new Response(JSON.stringify({ code: 'P0001', message: 'invalid_passcode' }), { status: 400, headers: { 'Content-Type': 'application/json' } }));
-                return;
-              }
-              if (name === 't3r_pull') {
-                resolve(new Response(JSON.stringify({ state: win.__mockRemote, updated_at: '2026-12-27T06:00:00Z' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
-              } else {
-                win.__mockPushed.push(body.p_state);
-                resolve(new Response(JSON.stringify({ ok: true, updated_at: '2026-12-27T06:00:00Z' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
-              }
-            }, 150);
-          });
-        };
+        win.fetch = function (url, opts) { return window.__mockFetch(url, opts); };
       } catch (e) {}
-    }
-  });
-  document.body.appendChild(f);
+    });
+    document.body.appendChild(f);
+  } else if (p.get('srcdocmock') === '1') {
+    fetch('./index.html', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (html) {
+      var inject = '<script>window.fetch=function(u,o){return parent.__mockFetch(u,o)};<\/script>';
+      html = html.replace('<head>', '<head>' + inject);
+      f.srcdoc = html;
+      f.addEventListener('load', patchDoc);
+      document.body.appendChild(f);
+    });
+  } else {
+    f.addEventListener('load', patchDoc);
+    document.body.appendChild(f);
+  }
 })();
 </script>
 </body>
