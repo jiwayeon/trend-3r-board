@@ -39,21 +39,42 @@ ATR_CLAMP_HI = 10.0
 
 # (ticker, 표시 이름, 그룹, 통화, 시장 필터 지수)
 UNIVERSE = [
-    # 미국 ETF 7종 (+ 시장 필터 SPY/QQQ 포함)
+    # 미국 대표 지수 & 쌍둥이 ETF (시드 부담 없는 SPLG·QQQM 포함)
     ("SPY", "SPY · S&P500", "US_ETF", "USD", "SPY"),
+    ("SPYM", "SPYM · S&P500(구 SPLG)", "US_ETF", "USD", "SPY"),
     ("QQQ", "QQQ · 나스닥100", "US_ETF", "USD", "SPY"),
-    ("SMH", "SMH · 반도체", "US_ETF", "USD", "SPY"),
+    ("QQQM", "QQQM · 나스닥100(저가)", "US_ETF", "USD", "SPY"),
+    # 미국 11대 공식 섹터 (GICS) — 인더스트리 액션 레이더
     ("XLK", "XLK · 기술", "US_ETF", "USD", "SPY"),
+    ("XLF", "XLF · 금융", "US_ETF", "USD", "SPY"),
     ("XLE", "XLE · 에너지", "US_ETF", "USD", "SPY"),
-    ("ITA", "ITA · 방산", "US_ETF", "USD", "SPY"),
+    ("XLI", "XLI · 산업재", "US_ETF", "USD", "SPY"),
+    ("XLV", "XLV · 헬스케어", "US_ETF", "USD", "SPY"),
+    ("XLY", "XLY · 경기소비재", "US_ETF", "USD", "SPY"),
+    ("XLP", "XLP · 필수소비재", "US_ETF", "USD", "SPY"),
+    ("XLC", "XLC · 커뮤니케이션", "US_ETF", "USD", "SPY"),
+    ("XLU", "XLU · 유틸리티", "US_ETF", "USD", "SPY"),
+    ("XLB", "XLB · 소재", "US_ETF", "USD", "SPY"),
+    ("XLRE", "XLRE · 리츠/부동산", "US_ETF", "USD", "SPY"),
+    # 미국 핵심 산업/테마 ETF
+    ("SMH", "SMH · 반도체", "US_ETF", "USD", "SPY"),
+    ("IGV", "IGV · 소프트웨어", "US_ETF", "USD", "SPY"),
+    ("CIBR", "CIBR · 사이버보안", "US_ETF", "USD", "SPY"),
+    ("ITA", "ITA · 방산/항공", "US_ETF", "USD", "SPY"),
+    ("PAVE", "PAVE · 인프라", "US_ETF", "USD", "SPY"),
+    ("URA", "URA · 우라늄/원전", "US_ETF", "USD", "SPY"),
+    ("COPX", "COPX · 구리", "US_ETF", "USD", "SPY"),
+    ("XBI", "XBI · 바이오", "US_ETF", "USD", "SPY"),
     ("GLD", "GLD · 금", "US_ETF", "USD", "SPY"),
+    ("GDX", "GDX · 금광", "US_ETF", "USD", "SPY"),
+    ("IBIT", "IBIT · 비트코인", "US_ETF", "USD", "SPY"),
     # 미국 대형주 5종 (참고)
     ("NVDA", "NVDA · 엔비디아", "US_MEGA", "USD", "SPY"),
     ("AAPL", "AAPL · 애플", "US_MEGA", "USD", "SPY"),
     ("MSFT", "MSFT · 마이크로소프트", "US_MEGA", "USD", "SPY"),
     ("AVGO", "AVGO · 브로드컴", "US_MEGA", "USD", "SPY"),
     ("META", "META · 메타", "US_MEGA", "USD", "SPY"),
-    # 한국 ETF 6종
+    # 한국 ETF 6종 (참고 레이더)
     ("069500.KS", "KODEX 200", "KR_ETF", "KRW", "069500.KS"),
     ("122630.KS", "KODEX 레버리지", "KR_ETF", "KRW", "069500.KS"),
     ("091160.KS", "KODEX 반도체", "KR_ETF", "KRW", "069500.KS"),
