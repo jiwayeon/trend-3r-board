@@ -208,9 +208,17 @@ def indicators(df: pd.DataFrame) -> dict:
     atr14 = tr.ewm(alpha=1.0 / 14.0, adjust=False, min_periods=14).mean()
 
     high20_prev = high.shift(1).rolling(BREAKOUT_LOOKBACK).max()
+    high52w_prev = high.shift(1).rolling(252, min_periods=200).max()
+    vol = df["Volume"].astype(float)
+    vol_avg20_prev = vol.shift(1).rolling(20, min_periods=10).mean()
 
     i = len(df) - 1
     j = i - SMA200_SLOPE_BARS
+
+    v_cur = float(vol.iloc[i]) if math.isfinite(float(vol.iloc[i])) else 0.0
+    v_avg = float(vol_avg20_prev.iloc[i]) if math.isfinite(float(vol_avg20_prev.iloc[i])) else 0.0
+    vol_ratio20 = (v_cur / v_avg) if v_avg > 0 else None
+    h52 = float(high52w_prev.iloc[i]) if math.isfinite(float(high52w_prev.iloc[i])) else None
 
     out = {
         "bar_index": i,
@@ -224,6 +232,10 @@ def indicators(df: pd.DataFrame) -> dict:
         "sma200": float(sma200.iloc[i]),
         "sma200_prev20": float(sma200.iloc[j]) if j >= 0 and math.isfinite(sma200.iloc[j]) else None,
         "high20_prev": float(high20_prev.iloc[i]),
+        "high52w_prev": h52,
+        "vol_ratio20": vol_ratio20,
+        "vol_surge": bool(vol_ratio20 is not None and vol_ratio20 >= 1.5),
+        "breakout_52w": bool(h52 is not None and float(close.iloc[i]) > h52),
         "atr14": float(atr14.iloc[i]),
     }
     out["sma200_rising"] = bool(
@@ -355,6 +367,11 @@ def main() -> int:
                 "sma200": r2(ind["sma200"]),
                 "sma200_rising": ind["sma200_rising"],
                 "high20_prev": r2(high20),
+                "high52w_prev": r2(ind["high52w_prev"]),
+                "to_high52w_pct": r2((ind["high52w_prev"] / close - 1.0) * 100.0) if ind["high52w_prev"] else None,
+                "breakout_52w": ind["breakout_52w"],
+                "vol_ratio20": r2(ind["vol_ratio20"]),
+                "vol_surge": ind["vol_surge"],
                 "to_breakout_pct": r2(to_breakout_pct),
                 "dist_ma50_pct": r2(dist_ma50_pct),
                 "dist_ma200_pct": r2(dist_ma200_pct),
