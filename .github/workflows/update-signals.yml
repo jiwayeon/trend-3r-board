@@ -1,0 +1,45 @@
+name: Update today's trend signals
+
+on:
+  # UTC 22:45 Sun–Thu = KST 07:45 Mon–Fri (right after the US market close)
+  schedule:
+    - cron: '45 22 * * 0-4'
+  # Manual run button in the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-signals
+  cancel-in-progress: false
+
+jobs:
+  update-signals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip yfinance pandas
+
+      - name: Generate signals.json
+        run: python scripts/update_signals.py
+
+      - name: Commit and push signals.json when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add signals.json
+          if git diff --cached --quiet; then
+            echo "signals.json has no changes."
+            exit 0
+          fi
+          git commit -m "chore(signals): daily update $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push origin HEAD:main
