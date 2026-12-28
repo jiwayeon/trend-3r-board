@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""signals.json을 읽어 TURSHIN 70 스타일의 텔레그램 브리핑 메시지를 발송한다.
+"""signals.json을 읽어 텔레그램 브리핑 메시지를 발송한다 (v3.3 시장 판정 · 진입 후보/돌파 대기/패스).
 
 필요 환경변수 (GitHub Actions Secrets):
   - TELEGRAM_BOT_TOKEN
@@ -32,43 +32,42 @@ def fmt_usd(v: float | None) -> str:
     return f"${v:,.2f}"
 
 
-def market_banner_and_unit(data: dict) -> tuple[str, int, str]:
-    # v3.2: 장기/단기 이중 신호등 + 권장 상한 유닛/노출%
+def market_banner_and_unit(data: dict) -> tuple[str, str, int, str]:
+    """(배너, 상태 이모지, 권장 상한 유닛, 상세 노트) — v3.3 SPY·QQQ 200일선 3단계."""
     ms = data.get("market_signals")
-    if isinstance(ms, dict) and isinstance(ms.get("long"), dict) and isinstance(ms.get("short"), dict):
-        long_ = ms["long"]
-        short_ = ms["short"]
-        emoji = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
-        le = emoji.get(long_.get("status"), "🟡")
-        se = emoji.get(short_.get("status"), "🟡")
+    if isinstance(ms, dict) and ms.get("status") in ("green", "yellow", "red"):
+        status = ms["status"]
+        emoji = {"green": "🟢", "yellow": "🟡", "red": "🔴"}[status]
         units_max = int(ms.get("recommended_units") or 0)
         units_label = ms.get("units_label") or f"{units_max}유닛"
         exposure = ms.get("exposure_label") or "-"
-        banner = f"장기 {le} {long_.get('label', '')} · 단기 {se} {short_.get('label', '')}"
-        note = (f"권장 상한 {units_label} · 노출 {exposure} "
-                f"({long_.get('detail', '')} / {short_.get('detail', '')})")
-        return banner, units_max, note
+        banner = f"{emoji} {ms.get('label', '')} → {units_label} · {exposure}"
+        parts = []
+        if ms.get("detail"):
+            parts.append(ms["detail"])
+        if ms.get("evidence"):
+            parts.append("근거: " + ms["evidence"])
+        ref = ms.get("reference") or {}
+        if ref.get("text"):
+            parts.append(ref["text"])
+        note = " · ".join(parts) if parts else (ms.get("advice") or "-")
+        return banner, emoji, units_max, note
 
+    # 옛 스냅샷( market_signals 없음) 호환: SPY·QQQ 200일선 기준으로 직접 판정
     market_map = {m["ticker"]: m for m in data.get("market", [])}
     spy = market_map.get("SPY")
     qqq = market_map.get("QQQ")
-    counts = data.get("counts", {})
-    total = sum(counts.values()) or 1
-    weak_ratio = (counts.get("CAUTION_MA50", 0) + counts.get("BEAR_SKIP", 0)) / total
-
     spy_ok = bool(spy and spy.get("above_sma200"))
     qqq_ok = bool(qqq and qqq.get("above_sma200"))
-    spy_dd = spy["dist_days"]["count"] if spy else 99
-
-    if (not spy_ok) or spy_dd >= 6:
-        return "🔴 현금 휴식 (약세장)", 0, "신규 진입 중단 · 현금 대기"
-    if spy_dd in (4, 5):
-        return "🟡 소량·관망 (혼조장 · 분산일 경고)", 2, "권장 1~2유닛 · 보수적 대응"
-    if spy_ok and qqq_ok and spy_dd <= 2 and weak_ratio < 0.60:
-        return "🟢 본격 진입 (강세장)", 5, "최대 5유닛 (내 성적 유닛과 낮은 쪽)"
-    if spy_dd == 3:
-        return "🟡 소량·관망 (혼조장)", 3, "권장 3유닛 · 가볍게/관망 우선"
-    return "🟡 소량·관망 (혼조장)", 3, "권장 3유닛 이하 · 현금 우선"
+    spy_dd = spy["dist_days"]["count"] if spy and spy.get("dist_days") else None
+    if spy_ok and qqq_ok:
+        return "🟢 정상 진입 → 최대 5유닛 · 노출 80~100%", "🟢", 5, "SPY·QQQ 모두 200일선 위"
+    if spy_ok and not qqq_ok:
+        return "🟡 혼조 · 관망 → 0~1유닛 · 현금 우선", "🟡", 1, (
+            "SPY 200일선 위 · QQQ 200일선 아래 · 17년 혼조장 승률 14.3% · 평균 −0.51R"
+        )
+    ref_txt = f" · 분산일 {spy_dd}회 · 참고 온도계 · 차단 X" if spy_dd is not None else ""
+    return "🔴 현금 휴식 → 0유닛 · 현금 100%", "🔴", 0, "SPY 200일선 아래 — 신규 진입 중단" + ref_txt
 
 
 def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: str) -> str:
@@ -79,24 +78,26 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
     signals = data.get("signals", [])
     market_map = {m["ticker"]: m for m in data.get("market", [])}
 
-    banner, rec_unit, unit_note = market_banner_and_unit(data)
+    banner, _, rec_unit, unit_note = market_banner_and_unit(data)
     unit_risk_usd = account_usd * (base_r_pct / 100.0) * (rec_unit / 5.0) if rec_unit > 0 else 0.0
 
     spy_m = market_map.get("SPY")
     qqq_m = market_map.get("QQQ")
     kr_m = market_map.get("069500.KS")
 
+    n_buy = sum(1 for s in signals if s.get("status") == "BUY_SIGNAL")
+    n_wait = sum(1 for s in signals if s.get("status") == "STAGE2_WAIT")
+    n_pass = sum(1 for s in signals if s.get("status") in ("CAUTION_MA50", "BEAR_SKIP"))
+
     lines = [
-        f"📈 추세전략 DAILY BRIEF",
+        f"📈 추세전략 DAILY BRIEF (v3.3)",
         f"{now_kst.strftime('%Y-%m-%d')} ({wd}) · {now_kst.strftime('%H:%M')} KST",
         "",
         f"🚦 시장 판정: {banner}",
         f"{unit_note}",
-        f"37종목: 돌파 {counts.get('BUY_SIGNAL', 0)} · 대기 {counts.get('STAGE2_WAIT', 0)} · 이탈 {counts.get('CAUTION_MA50', 0)} · 관망 {counts.get('BEAR_SKIP', 0)}",
+        f"{len(signals)}종목: 진입 후보 {n_buy} · 돌파 대기 {n_wait} · 패스 {n_pass}"
+        f" (50일선 이탈 {counts.get('CAUTION_MA50', 0)} · 관망 {counts.get('BEAR_SKIP', 0)})",
     ]
-    cbg = data.get("counts_by_grade")
-    if isinstance(cbg, dict):
-        lines.append(f"등급: A급 {cbg.get('A', 0)} · B급 {cbg.get('B', 0)} · C급 {cbg.get('C', 0)} · D급 {cbg.get('D', 0)}")
     if data.get("latest_us_date") or data.get("latest_kr_date"):
         dparts = []
         if data.get("latest_us_date"):
@@ -125,12 +126,8 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
     waits_etf = [s for s in signals if s["status"] == "STAGE2_WAIT" and s["group"] == "US_ETF"]
     waits_etf.sort(key=lambda x: x.get("to_breakout_pct") if x.get("to_breakout_pct") is not None else 999)
 
-    spy_ok = bool(spy_m and spy_m.get("above_sma200"))
-    qqq_ok = bool(qqq_m and qqq_m.get("above_sma200"))
-    spy_dd_ok = bool(spy_m and spy_m["dist_days"]["count"] <= 2)
-
     lines.append("")
-    lines.append(f"🎯 미국 ETF 돌파 신호 ({len(buys_etf)}개)")
+    lines.append(f"🎯 미국 ETF 진입 후보 ({len(buys_etf)}개)")
     if not buys_etf:
         lines.append("· 오늘 신규 돌파 없음 (현금 유지)")
     else:
@@ -139,15 +136,12 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
             vr = s.get("vol_ratio20")
             vol_tag = f" 🔥거래량 {vr:.2f}x" if s.get("vol_surge") else (f" · 거래량 {vr:.2f}x" if vr is not None else "")
             h52_tag = " · 52주고가돌파!" if s.get("breakout_52w") else ""
-            near52 = (s.get("to_high52w_pct") is not None and s["to_high52w_pct"] <= 10.0) or s.get("breakout_52w")
-            g_field = s.get("grade")
-            if g_field in ("A", "B"):
-                grade = g_field + "급"
-            else:
-                grade = "A급" if (spy_ok and qqq_ok and spy_dd_ok and near52 and s.get("vol_surge")) else "B급"
+            tag = s.get("signal_label") or "진입 후보"
+            if s.get("signal_note"):
+                tag += " · " + s["signal_note"]
             warn_tag = " ⚠️ 중복 테마 주의" if s.get("cluster_warning") else ""
             reason = s.get("grade_reason")
-            reason_line = f"\n  사유: {reason}" if reason else ""
+            reason_line = f"\n  근거: {reason}" if reason else ""
 
             qty_str = ""
             if rec_unit > 0 and lv.get("r_per_share"):
@@ -157,7 +151,7 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
                     qty_str = f"\n  ${account_usd:,.0f}·{rec_unit}유닛(${unit_risk_usd:,.0f}): {qty}주 (${invest:,.0f})"
 
             lines.append(
-                f"· [{grade}] {s['ticker']} {fmt_usd(s['price'])}{vol_tag}{h52_tag}{warn_tag}"
+                f"· [{tag}] {s['ticker']} {fmt_usd(s['price'])}{vol_tag}{h52_tag}{warn_tag}"
                 f"{reason_line}\n"
                 f"  손절 -{lv['stop_pct']:.1f}% ({fmt_usd(lv['stop_price'])}) · +3R {fmt_usd(lv['target_3r'])} · +6R {fmt_usd(lv['target_6r'])}"
                 f"{qty_str}"
@@ -165,7 +159,7 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
 
     if waits_etf:
         lines.append("")
-        lines.append("👀 돌파 직전 미국 섹터 (상위 4)")
+        lines.append("👀 돌파 대기 미국 섹터 (상위 4)")
         for s in waits_etf[:4]:
             tb = s.get("to_breakout_pct")
             tb_txt = f"+{tb:.2f}%" if tb is not None else "-"
@@ -173,6 +167,7 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
 
     lines.extend([
         "",
+        "※ 5관문(정배열·거래량·수축·추격X·RS)은 참고 지표로만 표시합니다 (진입·등급 차단 X).",
         f"미국장 {as_of} 종가 기준 · 자동 주문 없음",
         f"앱: {app_url}",
     ])

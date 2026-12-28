@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""오늘의 추세 신호(signals.json) 생성 스크립트 (v3.2).
+"""오늘의 추세 신호(signals.json) 생성 스크립트 (v3.3 데이터 검증 심플판).
 
-전략 이름: "추세전략 · 3R 돌파 신호 (v3.2)" (2026-12-27, 288회 백테스트)
-  - 시장 필터: 지수(미국 SPY / 한국 KODEX 200) > 200일선
+전략 이름: "추세전략 · 3R 돌파 신호 (v3.3)" (2026-12-28, 17년 5관문 절제 백테스트 반영)
+  - 시장 판정 (실제 성과가 갈린 핵심 필터만, market_signals 3단계):
+      green  = SPY > SMA200 AND QQQ > SMA200 → 최대 5유닛 · 노출 80~100%
+      yellow = SPY > SMA200 AND QQQ <= SMA200 → 0~1유닛 · 현금 우선
+               (2010~2026 혼조장 14트레이드 승률 14.3% · 평균 −0.51R)
+      red    = SPY <= SMA200 → 0유닛 · 현금 100%
   - 진입: Close > SMA50 > SMA200, SMA200 우상향, Close > 직전 20거래일 고가
   - 손절: 고정 −8% 또는 ATR14 × 1.5 (5~10% 클램프)
   - 익절: +3R에서 절반 익절 + 본전 스톱, 잔량은 +6R 또는 50일선 종가 이탈
-  - 분산일(25거래일 카운트)은 차단 규칙이 아니라 시장 온도계 배지
+  - 분산일(25거래일 카운트)은 참고 온도계로만 표시 (차단 X)
 
-v3.1/v3.2 추가:
-  - sma150, minervini_stage2, ohlcv60(최근 60거래일 [date,o,h,l,c,v,sma50,sma150])
-  - v3.2 이중 시장 신호등 market_signals(장기/단기) + 권장 상한 유닛/노출%
-  - v3.2 5관문 체크 a_checks/a_score + 기계적 4등급 grade/grade_label/grade_reason
-  - 동일 테마 중복 쏠림 cluster/cluster_warning
-  - 데이터 무결성 가드(OHLC/지표 NaN·이상치, ±35% 변동 차단, 저장 전 assert 검수) + data_verified
+v3.3 종목 라벨 (행동 3가지):
+  - BUY_SIGNAL → 진입 후보 (시장이 yellow 혼조장이면 signal_note="혼조 · 관망 우선")
+  - STAGE2_WAIT → 돌파 대기
+  - CAUTION_MA50 / BEAR_SKIP → 패스
+  - 5관문(정배열·거래량·수축·추격X·RS)은 진입·등급 차단에 쓰지 않고 a_checks/a_score 참고 지표로만 유지
+    (17년 절제 백테스트: A급 5/5 평균 0.26R < Base 0.41R, 17년 중 12년 열위)
+
+하위 호환 필드 유지: a_checks, a_score, grade(A/B/C/D 기계 버킷), counts, counts_by_grade,
+ohlcv60, cluster, cluster_warning, minervini_stage2, data_verified 등.
 
 데이터: Yahoo Finance (yfinance, auto_adjust=True), 최소 260거래일.
 저장: <repo>/signals.json
@@ -102,18 +109,26 @@ GROUP_LABELS = {
     "KR_ETF": "한국 ETF",
 }
 
+# 보조 pill 라벨 (패스 종목의 '50일선 이탈' / '관망' 등)
 STATUS_LABELS = {
-    "BUY_SIGNAL": "돌파 진입",
-    "STAGE2_WAIT": "상승 대기",
+    "BUY_SIGNAL": "20일 고가 돌파",
+    "STAGE2_WAIT": "20일 고가 직하",
     "CAUTION_MA50": "50일선 이탈",
     "BEAR_SKIP": "관망",
 }
 
-GRADE_LABELS = {
-    "A": "A급 · 최우선",
-    "B": "B급 · 조건부",
-    "C": "C급 · 대기",
-    "D": "D급 · 패스",
+# v3.3 최종 3상태 종목 라벨 (행동 3가지)
+SIGNAL_LABELS = {
+    "BUY_SIGNAL": "진입 후보",
+    "STAGE2_WAIT": "돌파 대기",
+    "CAUTION_MA50": "패스",
+    "BEAR_SKIP": "패스",
+}
+SIGNAL_STATE = {
+    "BUY_SIGNAL": "BUY",
+    "STAGE2_WAIT": "WAIT",
+    "CAUTION_MA50": "PASS",
+    "BEAR_SKIP": "PASS",
 }
 
 # v3.2 5관문 체크 라벨 (UI 미니 체크 칩)
@@ -215,14 +230,18 @@ def distribution_day_counts(df: pd.DataFrame) -> pd.Series:
 
 
 def dd_temperature(count: int) -> tuple[str, str, str]:
-    """(등급 키, 라벨, 설명) — 차단이 아닌 온도계."""
+    """(등급 키, 라벨, 설명) — 참고 온도계일 뿐 진입·비중 결정에 쓰지 않는다.
+
+    17년 검증에서 분산일 0~2회가 더 좋은 진입 환경이라는 근거가 없었으므로
+    (건강 0.270R vs 과열주의 0.595R) 행동 지시 문구를 넣지 않는다.
+    """
     if count >= 6:
-        return "danger", "위험", "분산일 6회+ · 신규 매수 비중 대폭 축소"
+        return "danger", "매우 높음", "참고 온도계 · 차단 X"
     if count >= 4:
-        return "warning", "경고", "차단 X, 비중 유의"
+        return "warning", "높음", "참고 온도계 · 차단 X"
     if count == 3:
-        return "caution", "주의", "훈련된 종목만 소량"
-    return "healthy", "건강", "정상 진입 가능"
+        return "caution", "보통", "참고 온도계 · 차단 X"
+    return "healthy", "낮음", "참고 온도계 · 차단 X"
 
 
 def indicators(df: pd.DataFrame) -> dict:
@@ -413,83 +432,49 @@ def compute_grade(
     ind: dict,
     market_ok: bool,
     to_breakout_pct: float | None,
-    a_checks: dict,
     a_score: int,
-    minervini_stage2: bool,
     half_day_suspect: bool,
-    vol_threshold: float,
-    aligned: bool,
-    near_52w: bool,
-    rs_60d_diff: float | None,
+    market_status: str,
 ) -> tuple[str, str, str]:
-    """v3.2 기계적 4등급 (grade, grade_label, grade_reason) — 시장과 분리 평가.
+    """v3.3 3상태 라벨 (grade, grade_label, grade_reason).
 
-    A: BUY_SIGNAL AND a_score == 5
-    B: BUY_SIGNAL AND a_score < 5 (미달 항목 요약, 반장 의심이면 "반장 거래량 보류")
-    C: STAGE2_WAIT
-    D: CAUTION_MA50 또는 BEAR_SKIP
+    grade(A/B/C/D)는 하위 호환용 기계 버킷일 뿐 화면에는 쓰지 않는다.
+    grade_label 이 최종 3상태 라벨이다:
+      - BUY_SIGNAL → "진입 후보" (5관문 점수와 무관 — 점수는 진입·등급을 막지 않는다)
+      - STAGE2_WAIT → "돌파 대기"
+      - CAUTION_MA50 / BEAR_SKIP → "패스"
     """
-    close = ind["close"]
-    sma50, sma150, sma200 = ind["sma50"], ind["sma150"], ind["sma200"]
-    h52 = ind["high52w_prev"]
-    high20 = ind["high20_prev"]
+    close, sma50, sma150, sma200 = ind["close"], ind["sma50"], ind["sma150"], ind["sma200"]
     vol_ratio = ind["vol_ratio20"]
 
     if status == "BUY_SIGNAL":
-        if a_score == 5:
-            extras = []
-            if vol_ratio is not None and math.isfinite(vol_ratio):
-                extras.append(f"거래량 {vol_ratio:.2f}x")
-            if rs_60d_diff is not None and math.isfinite(rs_60d_diff):
-                extras.append(f"RS {rs_60d_diff:+.1f}%p")
-            reason = "5관문 통과" + (" · " + " · ".join(extras) if extras else "")
-            return "A", GRADE_LABELS["A"], reason
-        fails: list[str] = []
-        if half_day_suspect:
-            fails.append("반장 거래량 보류")
-        if not a_checks.get("stage2_minervini"):
-            if not aligned:
-                fails.append(_stage2_fail_reason(close, sma50, sma150, sma200))
-            elif not ind["sma200_rising"]:
-                fails.append("200일선 하락")
-            elif not near_52w and h52:
-                gap_pct = (h52 / close - 1.0) * 100.0
-                fails.append(f"52주 고점 대비 -{gap_pct:.1f}%")
-        if not a_checks.get("vol_ok"):
-            if vol_ratio is None or not math.isfinite(vol_ratio):
-                fails.append("거래량 데이터 없음")
-            else:
-                fails.append(f"거래량 미달({vol_ratio:.2f}x < {vol_threshold:g}x)")
-        if not a_checks.get("vcp_tight"):
-            fails.append("수축 미달")
-        if not a_checks.get("no_chase"):
-            over = ((close / high20) - 1.0) * 100.0 if (high20 is not None and high20 > 0) else 0.0
-            fails.append(f"추격 금지 초과(+{over:.1f}%)")
-        if not a_checks.get("rs_beat_spy"):
-            rs = rs_60d_diff if (rs_60d_diff is not None and math.isfinite(rs_60d_diff)) else 0.0
-            fails.append(f"RS 미달({rs:+.1f}%p)")
-        reason = " · ".join(fails) if fails else "조건부 돌파"
-        return "B", GRADE_LABELS["B"], reason
+        grade = "A" if a_score == 5 else "B"
+        reason = "20일 고가 돌파"
+        if half_day_suspect and vol_ratio is not None and math.isfinite(vol_ratio):
+            reason += f" · 반장 거래량 의심({vol_ratio:.2f}x)"
+        if market_status == "yellow":
+            reason += " · 시장 혼조라 관망 우선"
+        return grade, SIGNAL_LABELS["BUY_SIGNAL"], reason
 
     if status == "STAGE2_WAIT":
         tb = to_breakout_pct if (to_breakout_pct is not None and math.isfinite(to_breakout_pct)) else 0.0
-        return "C", GRADE_LABELS["C"], f"돌파 대기({tb:+.2f}%)"
+        return "C", SIGNAL_LABELS["STAGE2_WAIT"], f"돌파 대기({tb:+.2f}%)"
 
     if status == "CAUTION_MA50":
-        reason = "50일선 이탈"
+        return "D", SIGNAL_LABELS["CAUTION_MA50"], "50일선 이탈"
+
+    finite_150 = all(math.isfinite(v) for v in (close, sma50, sma150, sma200))
+    if not market_ok:
+        reason = "시장 200일선 아래"
+    elif finite_150 and close < sma200:
+        reason = "200일선 아래"
+    elif finite_150 and not (close > sma50 > sma200):
+        reason = "정배열 미달"
+    elif not ind["sma200_rising"]:
+        reason = "200일선 하락"
     else:
-        finite_150 = all(math.isfinite(v) for v in (close, sma50, sma150, sma200))
-        if not market_ok:
-            reason = "시장 200일선 아래"
-        elif finite_150 and close < sma200:
-            reason = "200일선 아래"
-        elif finite_150 and not (close > sma50 > sma200):
-            reason = "정배열 미달"
-        elif not ind["sma200_rising"]:
-            reason = "200일선 하락"
-        else:
-            reason = "관망"
-    return "D", GRADE_LABELS["D"], reason
+        reason = "관망"
+    return "D", SIGNAL_LABELS["BEAR_SKIP"], reason
 
 
 def write_payload(payload: dict, path: str) -> None:
@@ -586,9 +571,41 @@ def main() -> int:
         print(f"[market] {t}: close={ind['close']:.2f} sma200={ind['sma200']:.2f} "
               f"above={above} dist_days={dd_count}({temp_label})")
 
+    # ---- v3.3 시장 판정: SPY · QQQ 200일선 3단계 (실제 성과가 갈린 핵심 필터만) ----
+    spy_above = market_ok_by_index["SPY"]
+    qqq_above = market_ok_by_index["QQQ"]
+    spy_mkt = ind_by_ticker["SPY"]
+    qqq_mkt = ind_by_ticker["QQQ"]
+    spy_dist = (spy_mkt["close"] / spy_mkt["sma200"] - 1.0) * 100.0
+    qqq_dist = (qqq_mkt["close"] / qqq_mkt["sma200"] - 1.0) * 100.0
+    spy_dd_count = dd_by_index["SPY"]["count"]
+
+    if spy_above and qqq_above:
+        mkt_status, mkt_label = "green", "정상 진입"
+        mkt_units, units_label, units_short, exposure_label = 5, "최대 5유닛", "5", "노출 80~100%"
+        mkt_evidence = "SPY·QQQ 모두 200일선 위 — 2010~2026 검증에서 유효했던 경계 조건(혼조 구간 제외)"
+        mkt_advice = "규칙대로 최대 5유닛까지"
+    elif spy_above and not qqq_above:
+        mkt_status, mkt_label = "yellow", "혼조 · 관망"
+        mkt_units, units_label, units_short, exposure_label = 1, "0~1유닛", "0~1", "현금 우선"
+        mkt_evidence = "17년 혼조장(SPY만 200일선 위) 14트레이드 · 승률 14.3% · 평균 −0.51R · PF 0.44"
+        mkt_advice = "신규 진입은 0~1유닛만 · 현금 우선"
+    else:
+        mkt_status, mkt_label = "red", "현금 휴식"
+        mkt_units, units_label, units_short, exposure_label = 0, "0유닛", "0", "현금 100%"
+        mkt_evidence = "SPY 200일선 아래 — 2010~2026 검증에서 신규 진입 신호 0건(시장 필터)"
+        mkt_advice = "신규 진입 중단 · 현금 100%"
+
+    mkt_detail = (
+        f"SPY 200일선 {'위' if spy_above else '아래'} ({spy_dist:+.2f}%) · "
+        f"QQQ 200일선 {'위' if qqq_above else '아래'} ({qqq_dist:+.2f}%)"
+    )
+    mkt_ref_text = f"분산일 {spy_dd_count}회 · 참고 온도계 · 차단 X"
+
     signals = []
     counts = {"BUY_SIGNAL": 0, "STAGE2_WAIT": 0, "CAUTION_MA50": 0, "BEAR_SKIP": 0}
     grade_counts = {"A": 0, "B": 0, "C": 0, "D": 0}
+    signal_counts = {"BUY": 0, "WAIT": 0, "PASS": 0}
     for t, name, group, currency, filter_index in UNIVERSE:
         ind = ind_by_ticker[t]
         market_ok = market_ok_by_index[filter_index]
@@ -639,10 +656,13 @@ def main() -> int:
         )
         grade, grade_label, grade_reason = compute_grade(
             status, ind, market_ok, to_breakout_pct,
-            a_checks, a_score, minervini_stage2, half_day_suspect,
-            vol_threshold, aligned, near_52w, rs_60d_diff,
+            a_score, half_day_suspect, mkt_status,
         )
         grade_counts[grade] += 1
+        signal_state = SIGNAL_STATE[status]
+        signal_label = SIGNAL_LABELS[status]
+        signal_note = "혼조 · 관망 우선" if (status == "BUY_SIGNAL" and mkt_status == "yellow") else None
+        signal_counts[signal_state] += 1
 
         signals.append(
             {
@@ -685,6 +705,9 @@ def main() -> int:
                 "levels_recommended": rec_levels,
                 "status": status,
                 "status_label": STATUS_LABELS[status],
+                "signal_state": signal_state,
+                "signal_label": signal_label,
+                "signal_note": signal_note,
                 "ret60": r2(ret60),
                 "rs_60d_diff": r2(rs_60d_diff) if rs_60d_diff is not None else None,
                 "a_checks": a_checks,
@@ -731,66 +754,25 @@ def main() -> int:
             }
         )
 
-    # ---- v3.2 이중 시장 신호등 (장기/단기) + 권장 상한 유닛 / 노출% ----
-    spy_above = market_ok_by_index["SPY"]
-    qqq_above = market_ok_by_index["QQQ"]
-    if spy_above and qqq_above:
-        long_status, long_label = "green", "양호"
-    elif spy_above or qqq_above:
-        long_status, long_label = "yellow", "주의"
-    else:
-        long_status, long_label = "red", "매우주의"
-
-    us_etf_tickers = [u[0] for u in UNIVERSE if u[2] == "US_ETF"]
-    breadth_count = sum(
-        1 for t in us_etf_tickers if ind_by_ticker[t]["close"] > ind_by_ticker[t]["sma50"]
-    )
-    breadth_total = len(us_etf_tickers)
-    breadth_ma50_pct = round(breadth_count / breadth_total * 100.0, 1) if breadth_total else 0.0
-    spy_dd_count = dd_by_index["SPY"]["count"]
-
-    if spy_dd_count <= 2 and breadth_ma50_pct >= 60.0:
-        short_status, short_label = "green", "양호"
-    elif spy_dd_count >= 5 or breadth_ma50_pct < 40.0:
-        short_status, short_label = "red", "매우주의"
-    else:
-        short_status, short_label = "yellow", "주의"
-
-    if long_status == "red" and short_status == "red":
-        units_max, units_label, exposure_label = 0, "0유닛", "현금 100%"
-    elif long_status == "red" or short_status == "red":
-        units_max, units_label, exposure_label = 2, "1~2유닛", "0~25%"
-    elif long_status == "green" and short_status == "green":
-        units_max, units_label, exposure_label = 5, "5유닛", "80~100%"
-    else:
-        units_max, units_label, exposure_label = 3, "3유닛", "40~60%"
-
-    long_detail = f"SPY 200일선 {'위' if spy_above else '아래'} · QQQ 200일선 {'위' if qqq_above else '아래'}"
-    short_detail = (
-        f"SPY 분산일 {spy_dd_count}회 · 미국 ETF 50일선 위 {breadth_ma50_pct:.0f}% "
-        f"({breadth_count}/{breadth_total})"
-    )
+    # ---- v3.3 시장 판정 dict (3단계 + 근거 + 분산일 참고 온도계) ----
     market_signals = {
-        "long": {
-            "status": long_status,
-            "label": long_label,
-            "detail": long_detail,
-            "spy_above_sma200": bool(spy_above),
-            "qqq_above_sma200": bool(qqq_above),
-        },
-        "short": {
-            "status": short_status,
-            "label": short_label,
-            "detail": short_detail,
-            "spy_dist_days": spy_dd_count,
-            "breadth_ma50_pct": breadth_ma50_pct,
-            "breadth_count": breadth_count,
-            "breadth_total": breadth_total,
-        },
-        "recommended_units": units_max,
+        "version": "v3.3",
+        "status": mkt_status,
+        "label": mkt_label,
+        "detail": mkt_detail,
+        "spy_above_sma200": bool(spy_above),
+        "qqq_above_sma200": bool(qqq_above),
+        "recommended_units": mkt_units,
         "units_label": units_label,
+        "units_short": units_short,
         "exposure_label": exposure_label,
-        "summary": f"장기 신호등 {long_label} · 단기 신호등 {short_label} → {units_label} (노출 {exposure_label})",
+        "evidence": mkt_evidence,
+        "advice": mkt_advice,
+        "reference": {
+            "spy_dist_days": spy_dd_count,
+            "text": mkt_ref_text,
+        },
+        "summary": f"{mkt_label} → {units_label} · {exposure_label}",
     }
 
     newest_as_of = max(s["as_of"] for s in signals)
@@ -801,7 +783,7 @@ def main() -> int:
 
     payload = {
         "schema_version": 1,
-        "strategy": "추세전략 · 3R 돌파 신호 (v3.2)",
+        "strategy": "추세전략 · 3R 돌파 신호 (v3.3)",
         "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "data_source": "Yahoo Finance via yfinance (auto_adjust=True)",
@@ -810,28 +792,44 @@ def main() -> int:
         "latest_us_date": latest_us_date,
         "latest_kr_date": latest_kr_date,
         "rules": {
-            "market_filter": "지수(SPY / KODEX 200) > SMA200 · 장기 신호등(SPY·QQQ 200일선) + 단기 신호등(분산일·미국 ETF 50일선 위 비율)",
+            "market_filter": "v3.3 3단계 (SPY·QQQ 200일선): 🟢 정상 진입=둘 다 위(최대 5유닛·노출 80~100%) / 🟡 혼조·관망=SPY만 위(0~1유닛·현금 우선) / 🔴 현금 휴식=SPY 아래(0유닛·현금 100%)",
             "entry": "Close > SMA50 > SMA200 AND SMA200 상승 AND Close > 직전 20일 고가",
             "stop": "고정 −8% 또는 ATR14×1.5 (5~10% 클램프)",
             "exit": "+3R 절반 익절 + 본전 스톱, 잔량은 +6R 또는 50일선 종가 이탈",
-            "distribution_days": "온도계 배지로만 사용 (차단 X) · 0~2 건강 / 3 주의 / 4~5 경고 / 6+ 위험",
-            "grade": "v3.2 5관문(정배열·거래량·수축·추격X·RS): A=BUY_SIGNAL+5관문 통과 / B=BUY_SIGNAL 조건부 / C=STAGE2_WAIT / D=CAUTION_MA50·BEAR_SKIP",
+            "distribution_days": "참고 온도계로만 표시 (차단 X · 0~2회가 더 좋다는 근거 없음)",
+            "signal_labels": "BUY_SIGNAL → 진입 후보(혼조장이면 '혼조 · 관망 우선' 병기) / STAGE2_WAIT → 돌파 대기 / CAUTION_MA50·BEAR_SKIP → 패스",
+            "gates": "5관문(정배열·거래량·수축·추격X·RS)은 참고 지표로만 표시 — 진입·등급 차단에 쓰지 않음 (17년 절제: A급 5/5 0.26R < Base 0.41R)",
         },
         "market": market,
         "market_signals": market_signals,
         "counts": counts,
         "counts_by_grade": grade_counts,
+        "counts_by_signal": signal_counts,
         "signals": signals,
     }
 
     # ---- 파일 쓰기 직전 수식·집계 assert 검수 ----
     assert sum(counts.values()) == len(signals), f"counts 합계 {sum(counts.values())} != {len(signals)}"
     assert sum(grade_counts.values()) == len(signals), f"counts_by_grade 합계 {sum(grade_counts.values())} != {len(signals)}"
-    assert market_signals["recommended_units"] in (0, 2, 3, 5), "recommended_units 값이 이상함"
+    assert sum(signal_counts.values()) == len(signals), f"counts_by_signal 합계 {sum(signal_counts.values())} != {len(signals)}"
+    assert market_signals["recommended_units"] in (0, 1, 5), "recommended_units 값이 이상함"
+    assert market_signals["status"] in ("green", "yellow", "red"), "market_signals.status 값이 이상함"
+    if market_signals["status"] == "green":
+        assert market_signals["spy_above_sma200"] and market_signals["qqq_above_sma200"] and market_signals["recommended_units"] == 5, "green 조건 불일치"
+    elif market_signals["status"] == "yellow":
+        assert market_signals["spy_above_sma200"] and not market_signals["qqq_above_sma200"] and market_signals["recommended_units"] == 1, "yellow 조건 불일치"
+    else:
+        assert not market_signals["spy_above_sma200"] and market_signals["recommended_units"] == 0, "red 조건 불일치"
     assert sorted(signals[0]["a_checks"].keys()) == sorted(GATE_LABELS.keys()), "a_checks 키 불일치"
     for s in signals:
         assert all(isinstance(v, bool) for v in s["a_checks"].values()), f"{s['ticker']}: a_checks 타입 오류"
         assert s["a_score"] == sum(1 for v in s["a_checks"].values() if v), f"{s['ticker']}: a_score 불일치"
+        assert s["signal_label"] == SIGNAL_LABELS[s["status"]], f"{s['ticker']}: signal_label 불일치"
+        assert s["signal_state"] == SIGNAL_STATE[s["status"]], f"{s['ticker']}: signal_state 불일치"
+        expect_note = "혼조 · 관망 우선" if (s["status"] == "BUY_SIGNAL" and market_signals["status"] == "yellow") else None
+        assert s["signal_note"] == expect_note, f"{s['ticker']}: signal_note 불일치"
+        if s["status"] == "BUY_SIGNAL":
+            assert market_signals["status"] in ("green", "yellow"), f"{s['ticker']}: red 시장에서 진입 후보 오류"
         lv = s["levels_recommended"]
         assert lv["stop_price"] < s["suggest_entry"] < lv["target_3r"] < lv["target_6r"], (
             f"{s['ticker']}: R 레벨 순서 오류 stop={lv['stop_price']} entry={s['suggest_entry']} "
@@ -853,11 +851,12 @@ def main() -> int:
 
     print(f"[update_signals] wrote {OUT_PATH} ({size_kb:.1f} KB) · tickers={len(signals)} "
           f"· latest_trading_date={newest_as_of} (US {latest_us_date} / KR {latest_kr_date}) "
-          f"· counts={counts} · grades={grade_counts}")
-    print(f"[market_signals] {market_signals['summary']} · {long_detail} · {short_detail}")
+          f"· counts={counts} · signals={signal_counts}")
+    print(f"[market_signals] {market_signals['status']} {market_signals['label']} → {units_label} · {exposure_label} "
+          f"· {mkt_detail} · {mkt_ref_text}")
     for s in signals:
         checks_txt = "".join("O" if s["a_checks"][k] else "X" for k in GATE_LABELS)
-        print(f"  {s['ticker']:<11} {s['status']:<12} grade={s['grade']}[{checks_txt} {s['a_score']}/5]({s['grade_reason']}) "
+        print(f"  {s['ticker']:<11} {s['status']:<12} {s['signal_label']:<5} note={s['signal_note']} [{checks_txt} {s['a_score']}/5]({s['grade_reason']}) "
               f"close={s['price']} to_breakout={s['to_breakout_pct']}% stop={s['stop_recommended_pct']}%({s['stop_basis']}) "
               f"3R={s['levels_recommended']['target_3r']} 6R={s['levels_recommended']['target_6r']}")
     return 0

@@ -492,14 +492,12 @@
   .gchip .gc-grade { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
   .gchip .gc-count { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
   .gchip .gc-tag { font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, .78); }
-  .gchip.g-A { background: rgba(16, 185, 129, .24); border-color: rgba(52, 211, 153, .48); }
-  .gchip.g-A .gc-grade { color: #6EE7B7; }
-  .gchip.g-B { background: rgba(59, 130, 246, .24); border-color: rgba(96, 165, 250, .48); }
-  .gchip.g-B .gc-grade { color: #93C5FD; }
-  .gchip.g-C { background: rgba(245, 158, 11, .22); border-color: rgba(251, 191, 36, .44); }
-  .gchip.g-C .gc-grade { color: #FCD34D; }
-  .gchip.g-D { background: rgba(148, 163, 184, .18); border-color: rgba(148, 163, 184, .36); }
-  .gchip.g-D .gc-grade { color: #CBD5E1; }
+  .gchip.g-buy { background: rgba(16, 185, 129, .24); border-color: rgba(52, 211, 153, .48); }
+  .gchip.g-buy .gc-grade { color: #6EE7B7; }
+  .gchip.g-wait { background: rgba(245, 158, 11, .22); border-color: rgba(251, 191, 36, .44); }
+  .gchip.g-wait .gc-grade { color: #FCD34D; }
+  .gchip.g-pass { background: rgba(148, 163, 184, .18); border-color: rgba(148, 163, 184, .36); }
+  .gchip.g-pass .gc-grade { color: #CBD5E1; }
   .gchip.active { box-shadow: inset 0 0 0 2px #fff; }
   .gchip.zero .gc-count { opacity: .55; }
 
@@ -518,9 +516,16 @@
   .v-ok .vb-unit .num { color: var(--ok); }
   .v-warn .vb-unit .num { color: var(--warn); }
   .v-bad .vb-unit .num { color: var(--bad); }
+  .vb-evidence { font-size: 13.5px; font-weight: 600; color: var(--text); background: var(--fill); border-radius: 12px; padding: 9px 12px; line-height: 1.45; }
+  .vb-evidence b { color: var(--quiet); font-weight: 700; margin-right: 5px; }
+  .vb-evidence[hidden] { display: none; }
   .vb-ladder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .vb-ladder.vb-three { grid-template-columns: minmax(0, 1fr); }
   .vb-step { background: var(--fill); border-radius: 12px; padding: 8px 11px; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; border: 1.5px solid transparent; min-width: 0; }
   .vb-step b { display: block; font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .vb-step .st-t { display: block; margin-top: 2px; }
+  .vb-ref { font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+  .vb-ref:empty { display: none; }
   .vb-step.on { border-color: currentColor; }
   .vb-step.on.ok { background: var(--ok-bg); color: var(--ok); }
   .vb-step.on.ok b { color: var(--ok); }
@@ -528,20 +533,14 @@
   .vb-step.on.warn b { color: var(--warn); }
   .vb-step.on.bad { background: var(--bad-bg); color: var(--bad); }
   .vb-step.on.bad b { color: var(--bad); }
-  .vb-lights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px; }
-  .vb-light { border-radius: 12px; padding: 10px 12px; background: var(--fill); border: 1.5px solid transparent; min-width: 0; }
-  .vb-light .lt-k { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
-  .vb-light .lt-v { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; line-height: 1.2; }
-  .vb-light .lt-d { font-size: 13px; color: var(--quiet); margin-top: 3px; line-height: 1.4; }
-  .vb-light.lt-green { background: var(--ok-bg); border-color: rgba(16, 185, 129, .35); }
-  .vb-light.lt-green .lt-v { color: var(--ok); }
-  .vb-light.lt-yellow { background: var(--warn-bg); border-color: rgba(245, 158, 11, .38); }
-  .vb-light.lt-yellow .lt-v { color: var(--warn); }
-  .vb-light.lt-red { background: var(--bad-bg); border-color: rgba(239, 68, 68, .38); }
-  .vb-light.lt-red .lt-v { color: var(--bad); }
+  .vb-lights { display: none; }
   .verify-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: rgba(52, 211, 153, .18); color: #86EFAC; border: 1px solid rgba(52, 211, 153, .35); white-space: nowrap; }
   .verify-pill.warn { background: rgba(251, 191, 36, .18); color: #FCD34D; border-color: rgba(251, 191, 36, .35); }
   .sig-gates { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .ref-gates { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .ref-gates .ref-k { font-size: 12px; font-weight: 700; color: var(--faint); letter-spacing: .01em; margin-right: 2px; }
+  .ref-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); line-height: 1.3; white-space: nowrap; }
+  .ref-chip .rk { font-weight: 800; color: var(--faint); }
   .gate-score { font-size: 12.5px; font-weight: 800; color: var(--text); background: var(--fill); border-radius: 999px; padding: 4px 9px; line-height: 1.3; white-space: nowrap; }
   .gate-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--fill); color: var(--quiet); line-height: 1.3; white-space: nowrap; }
   .gate-chip .gk { font-size: 12px; font-weight: 800; }
@@ -566,7 +565,6 @@
   .sig-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .sig-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .sig-card.st-buy { border-color: rgba(16, 185, 129, .5); box-shadow: 0 0 0 1.5px var(--ok-bg), var(--shadow); }
-  .sig-card.grade-A { border-color: rgba(16, 185, 129, .7); box-shadow: 0 0 0 2px var(--ok-bg), var(--shadow); }
   .sig-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .sig-id { min-width: 0; }
   .sig-ticker { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
@@ -574,17 +572,18 @@
   .sig-head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
   .sig-status.pill { white-space: normal; text-align: center; justify-content: center; padding: 5px 10px; font-size: 13px; border-radius: 11px; line-height: 1.25; }
   .grade-badge { display: inline-flex; align-items: center; justify-content: center; padding: 6px 13px; border-radius: 13px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
-  .grade-badge.g-A { background: #059669; color: #fff; box-shadow: 0 8px 16px -10px rgba(5, 150, 105, .9); }
-  .grade-badge.g-B { background: #2563EB; color: #fff; }
-  .grade-badge.g-C { background: var(--warn-bg); color: var(--warn); border: 1.5px solid rgba(245, 158, 11, .45); }
-  .grade-badge.g-D { background: var(--fill-2); color: var(--quiet); }
-  html[data-theme="dark"] .grade-badge.g-A { background: #34D399; color: #05271C; }
-  html[data-theme="dark"] .grade-badge.g-B { background: #6EA0FF; color: #061530; }
+  .grade-badge.s-BUY { background: #059669; color: #fff; box-shadow: 0 8px 16px -10px rgba(5, 150, 105, .9); }
+  .grade-badge.s-WAIT { background: var(--warn-bg); color: var(--warn); border: 1.5px solid rgba(245, 158, 11, .45); }
+  .grade-badge.s-PASS { background: var(--fill-2); color: var(--quiet); }
+  html[data-theme="dark"] .grade-badge.s-BUY { background: #34D399; color: #05271C; }
   .sig-reason { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 13.5px; font-weight: 600; color: var(--text); background: var(--fill); border-radius: 10px; padding: 7px 10px; line-height: 1.4; }
   .sig-reason .gr-tag { font-size: 12.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--card); color: var(--quiet); white-space: nowrap; }
   .sig-reason.r-A .gr-tag { background: var(--ok-bg); color: var(--ok); }
   .sig-reason.r-B .gr-tag { background: var(--accent-soft); color: var(--accent); }
   .sig-reason.r-C .gr-tag { background: var(--warn-bg); color: var(--warn); }
+  .sig-reason.r-BUY .gr-tag { background: var(--ok-bg); color: var(--ok); }
+  .sig-reason.r-WAIT .gr-tag { background: var(--warn-bg); color: var(--warn); }
+  .sig-reason.r-PASS .gr-tag { background: var(--fill-2); color: var(--quiet); }
   .sig-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .sig-price { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
   .sig-change { font-size: 14px; font-weight: 700; white-space: nowrap; }
@@ -753,6 +752,7 @@
   /* ---------- responsive ---------- */
   @media (min-width: 560px) {
     .vb-ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .vb-ladder.vb-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .hero-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .sim-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -869,15 +869,15 @@
   <section class="panel active" id="panel-signals" aria-label="오늘 신호">
     <div class="hero p-full">
       <div class="hero-top">
-        <div class="hero-label" id="sig-hero-label">추세전략 · 3R 돌파 신호 (v3.2)</div>
+        <div class="hero-label" id="sig-hero-label">추세전략 · 3R 돌파 신호 (v3.3)</div>
         <span class="hero-badge" id="sig-hero-badge">불러오는 중…</span>
       </div>
       <div class="s-hero-row">
-        <div class="s-big"><span id="sig-buy-count">–</span><span class="unit">개 돌파 신호</span></div>
+        <div class="s-big"><span id="sig-buy-count">–</span><span class="unit">개 진입 후보</span></div>
         <div class="s-updated" id="sig-updated">signals.json 불러오는 중…</div>
       </div>
-      <div class="sig-grade-summary" id="sig-grade-summary" role="group" aria-label="등급별 개수 · 클릭하면 필터"></div>
-      <div class="hero-note" id="sig-hero-note">매일 아침 07:45(KST) GitHub Actions가 실제 확정 종가로 자동 갱신합니다. 지수 200일선 위에서 Stage 2 + 직전 20일 고가를 돌파한 종목만 돌파 진입 신호로 표시합니다.</div>
+      <div class="sig-grade-summary" id="sig-grade-summary" role="group" aria-label="신호 상태별 개수 · 클릭하면 필터"></div>
+      <div class="hero-note" id="sig-hero-note">매일 아침 07:45(KST) GitHub Actions가 실제 확정 종가로 자동 갱신합니다. 진입 판단은 SPY·QQQ 200일선 3단계 시장 판정과 20일 고가 돌파로만 합니다.</div>
       <div class="s-hero-actions">
         <span class="verify-pill" id="sig-verified">검증 상태 확인 중…</span>
         <button type="button" class="btn ghost sm" id="btn-sig-refresh">새로고침</button>
@@ -887,20 +887,21 @@
     <div class="verdict-banner p-full" id="sig-verdict" aria-live="polite">
       <div class="vb-top">
         <div>
-          <div class="vb-kicker">시장 판정 · 권장 상한 유닛 / 노출%</div>
+          <div class="vb-kicker">시장 판정 · SPY · QQQ 200일선 3단계</div>
           <div class="vb-title" id="vb-title">시장 판정 불러오는 중…</div>
-          <div class="vb-sub" id="vb-sub">signals.json을 불러오면 장기·단기 신호등과 권장 상한 유닛이 표시됩니다.</div>
+          <div class="vb-sub" id="vb-sub">signals.json을 불러오면 3단계 시장 판정과 권장 유닛이 표시됩니다.</div>
         </div>
         <div class="vb-unit"><span class="num" id="vb-unit">–</span><span class="cap" id="vb-cap">권장 상한 유닛</span></div>
       </div>
-      <div class="vb-lights" id="vb-lights"></div>
-      <div class="vb-ladder" id="vb-ladder"></div>
+      <div class="vb-evidence" id="vb-evidence" hidden></div>
+      <div class="vb-ladder vb-three" id="vb-ladder"></div>
+      <div class="vb-ref" id="vb-ref"></div>
     </div>
 
     <div class="card p-full" id="sig-market-card">
-      <h2 class="card-title">시장 온도계 <span class="meta">200일선 + 분산일 25일</span></h2>
+      <h2 class="card-title">지수 200일선 체크 <span class="meta">SPY · QQQ · KODEX 200</span></h2>
       <div class="mkt-grid" id="sig-market-grid"></div>
-      <p class="hint-text">분산일은 <strong>차단 규칙이 아니라 온도계</strong>입니다. 0~2 건강 · 3 주의 · 4~5 경고 · 6+ 위험 — 경고여도 진입을 막지 않고 비중만 줄입니다.</p>
+      <p class="hint-text">분산일은 <strong>참고 온도계</strong>로만 표시하며 진입·비중 결정에 쓰지 않습니다(차단 X). 17년 검증에서 “분산일 0~2회가 더 좋은 진입 환경”이라는 근거는 없었습니다.</p>
     </div>
 
     <div class="sig-filters p-full" id="sig-filters" role="group" aria-label="신호 필터">
@@ -908,15 +909,7 @@
       <button type="button" class="chip" data-sig-filter="US_ETF">미국 ETF</button>
       <button type="button" class="chip" data-sig-filter="US_MEGA">미국 대형주</button>
       <button type="button" class="chip" data-sig-filter="KR_ETF">한국 ETF</button>
-      <button type="button" class="chip" data-sig-filter="BUY_SIGNAL">돌파 신호만</button>
-    </div>
-
-    <div class="sig-filters p-full" id="sig-grade-filters" role="group" aria-label="등급 필터">
-      <span class="sig-filter-label">등급</span>
-      <button type="button" class="chip" data-sig-filter="G:A">A급 · 최우선</button>
-      <button type="button" class="chip" data-sig-filter="G:B">B급 · 조건부</button>
-      <button type="button" class="chip" data-sig-filter="G:C">C급 · 대기</button>
-      <button type="button" class="chip" data-sig-filter="G:D">D급 · 패스</button>
+      <button type="button" class="chip" data-sig-filter="BUY_SIGNAL">진입 후보만</button>
     </div>
 
     <div class="sig-grid p-full" id="sig-list" aria-live="polite"></div>
@@ -1396,8 +1389,8 @@
         <div class="rule-item">
           <span class="rule-no">1</span>
           <div>
-            <div class="rule-k">200일선 필터 + 분산일은 온도계만</div>
-            <div class="rule-v">시장 지수(<strong>미국 SPY / 한국 KODEX 200</strong>)가 200일선 위일 때만 신규 진입합니다. 분산일 25거래일 카운트(0~2 건강 / 3 주의 / 4~5 경고 / 6+ 위험)는 <strong>진입 차단이 아닌 비중 참고 배지</strong>입니다. 백테스트에서 분산일 5회↑ 진입 차단은 미국 ETF Calmar를 −0.11 떨어뜨렸습니다.</div>
+            <div class="rule-k">SPY · QQQ 200일선 3단계 시장 판정</div>
+            <div class="rule-v">시장 판정은 <strong>SPY · QQQ가 200일선 위인지</strong>로만 3단계입니다. 🟢 정상 진입(둘 다 위 · 최대 5유닛 · 노출 80~100%) / 🟡 혼조 · 관망(SPY만 위 · 0~1유닛 · 현금 우선, 17년 승률 14.3% · 평균 −0.51R) / 🔴 현금 휴식(SPY 아래 · 0유닛 · 현금 100%). 분산일 25거래일 카운트와 5관문은 <strong>참고 온도계·참고 지표</strong>로만 표시하며 진입·비중을 막지 않습니다.</div>
           </div>
         </div>
         <div class="rule-item">
@@ -1566,12 +1559,12 @@
       <div class="kv-list">
         <div class="kv"><div class="k">배포 주소</div><div class="v"><a href="https://jiwayeon.github.io/trend-3r-board/" target="_blank" rel="noopener">jiwayeon.github.io/trend-3r-board</a></div></div>
         <div class="kv"><div class="k">소스 저장소</div><div class="v"><a href="https://github.com/jiwayeon/trend-3r-board" target="_blank" rel="noopener">github.com/jiwayeon/trend-3r-board</a></div></div>
-        <div class="kv"><div class="k">버전</div><div class="v">v3.2 · 2026-12-28 업데이트 — 이중 시장 신호등(장기·단기) + 권장 상한 유닛/노출% · 60일 미니 캔들 차트(20일 돌파선·50/150일선·거래량) · TradingView 버튼 · 5관문 체크 + A/B/C/D 등급 배지 + 중복 테마 경고 · 데이터 무결성 검증(data_verified) · 오늘 신호 탭(매일 07:45 KST 자동 갱신) · 천 단위 쉼표 입력 · 3R/6R/50일선 확정 규칙 + 계산기 · 포지션 · 체크 · 일지 · 원칙 + 가족 암호 잠금 · Supabase 클라우드 동기화</div></div>
+        <div class="kv"><div class="k">버전</div><div class="v">v3.3 · 2026-12-28 업데이트 (데이터 검증 심플판) — SPY·QQQ 200일선 기반 3단계 시장 판정(정상 5유닛 / 혼조·관망 0~1유닛 / 현금 휴식 0유닛) · 종목 라벨 3상태(진입 후보 / 돌파 대기 / 패스) · 17년 5관문 절제 백테스트 결과로 등급(A/B/C/D) 강조를 제거하고 5관문은 작은 참고 지표 칩으로만 표시 · 분산일은 참고 온도계 · 60일 미니 캔들 차트(20일 돌파선·50/150일선·거래량) · TradingView 버튼 · 중복 테마 경고 · 데이터 무결성 검증(data_verified) · 오늘 신호 탭(매일 07:45 KST 자동 갱신) · 천 단위 쉼표 입력 · 3R/6R/50일선 확정 규칙 + 계산기 · 포지션 · 체크 · 일지 · 원칙 + 가족 암호 잠금 · Supabase 클라우드 동기화</div></div>
         <div class="kv"><div class="k">홈 화면에 추가</div><div class="v">아이폰 사파리에서 <strong>공유 → 홈 화면에 추가</strong>를 누르면 “3R 매매 보드” 앱 아이콘으로 전체 화면 실행됩니다.</div></div>
       </div>
     </div>
 
-    <p class="footer-note p-full"><span id="foot-data-note"></span><br>추세전략 · 3R 돌파 신호 v3.2 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
+    <p class="footer-note p-full"><span id="foot-data-note"></span><br>추세전략 · 3R 돌파 신호 v3.3 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
   </section>
 </div>
 
@@ -2693,7 +2686,7 @@
      ============================================================ */
   const CHECK_ITEMS = {
     filter: [
-      { id: 'c_regime', t: '시장 지수가 200일선 위다', h: 'SPY / KODEX 200 종가 > 200일선 (분산일은 차단 X, 온도계로만)' },
+      { id: 'c_regime', t: '시장 판정이 정상 진입(SPY·QQQ 200일선 위)이다', h: 'SPY·QQQ 200일선 3단계 판정 · 분산일은 참고 온도계 (차단 X)' },
       { id: 'c_weekly', t: '주봉이 우상향 추세다 (Stage 2)', h: '30주선 위 & 기울기 상승. 하락 중 단기 반등 제외' },
       { id: 'c_rs', t: '시장 대비 상대강도(RS)가 상위권이다', h: '최근 12개월 수익률 상위 30% 수준' },
       { id: 'c_ind', t: '같은 섹터 동반 상승이 있다 (인더스트리 액션)', h: '혼자 오르는 개별주보다 섹터 전체 수급 확인' }
@@ -3651,17 +3644,24 @@
   });
 
   /* ============================================================
-     Signals tab (signals.json · GitHub Actions daily update · v3.2)
+     Signals tab (signals.json · GitHub Actions daily update · v3.3)
      ============================================================ */
   let SIGNALS_DATA = null;
   let sigFilter = 'all';
   let sigLoading = false;
 
   const SIGNAL_STATUS_RANK = { BUY_SIGNAL: 0, STAGE2_WAIT: 1, CAUTION_MA50: 2, BEAR_SKIP: 3 };
-  const SIGNAL_STATUS_CLASS = { BUY_SIGNAL: 'ok', STAGE2_WAIT: 'info', CAUTION_MA50: 'warn', BEAR_SKIP: 'bad' };
+  const SIGNAL_STATUS_CLASS = { BUY_SIGNAL: 'ok', STAGE2_WAIT: 'info', CAUTION_MA50: 'warn', BEAR_SKIP: 'info' };
   const GROUP_RANK = { US_ETF: 0, US_MEGA: 1, KR_ETF: 2 };
-  const GRADE_RANK = { A: 0, B: 1, C: 2, D: 3 };
-  const GRADE_TAG = { A: '최우선', B: '조건부', C: '대기', D: '패스' };
+  /* v3.3 최종 3상태 종목 라벨 (행동 3가지) */
+  const SIGNAL_STATE_OF = { BUY_SIGNAL: 'BUY', STAGE2_WAIT: 'WAIT', CAUTION_MA50: 'PASS', BEAR_SKIP: 'PASS' };
+  const SIGNAL_STATE_RANK = { BUY: 0, WAIT: 1, PASS: 2 };
+  const SIGNAL_LABEL_OF = { BUY: '진입 후보', WAIT: '돌파 대기', PASS: '패스' };
+  const SIGNAL_STATE_DEFS = [
+    { st: 'BUY', cls: 'g-buy', label: '진입 후보' },
+    { st: 'WAIT', cls: 'g-wait', label: '돌파 대기' },
+    { st: 'PASS', cls: 'g-pass', label: '패스' }
+  ];
   const GATE_DEFS = [
     { key: 'stage2_minervini', label: '정배열' },
     { key: 'vol_ok', label: '거래량' },
@@ -3724,11 +3724,13 @@
       if (vd) {
         vd.className = 'verdict-banner p-full';
         $('vb-title').textContent = '시장 판정 불러오는 중…';
-        $('vb-sub').textContent = 'signals.json을 불러오면 장기·단기 신호등과 권장 상한 유닛이 표시됩니다.';
+        $('vb-sub').textContent = 'signals.json을 불러오면 3단계 시장 판정과 권장 유닛이 표시됩니다.';
         $('vb-unit').textContent = '–';
         $('vb-cap').textContent = '권장 상한 유닛';
-        $('vb-lights').innerHTML = '';
+        $('vb-evidence').hidden = true;
+        $('vb-evidence').textContent = '';
         $('vb-ladder').innerHTML = '';
+        $('vb-ref').textContent = '';
       }
       const gs = $('sig-grade-summary');
       if (gs) gs.innerHTML = '';
@@ -3760,8 +3762,10 @@
       $('vb-sub').textContent = 'signals.json을 불러오지 못해 판정을 표시할 수 없습니다.';
       $('vb-unit').textContent = '–';
       $('vb-cap').textContent = '권장 상한 유닛';
-      $('vb-lights').innerHTML = '';
+      $('vb-evidence').hidden = true;
+      $('vb-evidence').textContent = '';
       $('vb-ladder').innerHTML = '';
+      $('vb-ref').textContent = '';
     }
     const vp = $('sig-verified');
     if (vp) { vp.className = 'verify-pill warn'; vp.textContent = '⚠ 데이터 미검증 (연결 실패)'; }
@@ -3776,7 +3780,7 @@
       const dd = m.dist_days || {};
       const ddKnown = isNum(dd.count);
       const ddText = ddKnown
-        ? ('분산일 ' + Number(dd.count) + '회 · ' + (dd.label || '') + (dd.desc ? ' — ' + dd.desc : ''))
+        ? ('분산일 ' + Number(dd.count) + '회 · ' + (dd.label || '') + (dd.desc ? ' · ' + dd.desc : ''))
         : '분산일 데이터 없음';
       const riseTxt = m.sma200_rising === true ? ' · 200일선 상승'
         : (m.sma200_rising === false ? ' · 200일선 하락' : ' · 200일선 방향 데이터 없음');
@@ -3792,123 +3796,112 @@
     host.innerHTML = html;
   }
 
-  /* v3.2 이중 시장 신호등 + 권장 상한 유닛 / 노출% 배너 */
+  /* v3.3 시장 판정: SPY · QQQ 200일선 3단계 + 현재 장 근거 한 줄 + 분산일 참고 온도계 */
   function renderVerdict(data) {
     const host = $('sig-verdict');
     if (!host) return;
     const ms = data.market_signals;
-    if (!ms || typeof ms !== 'object' || !ms.long || !ms.short) {
+    const mstat = ms && typeof ms === 'object' && (ms.status === 'green' || ms.status === 'yellow' || ms.status === 'red') ? ms.status : null;
+    if (!ms || typeof ms !== 'object' || !mstat) {
       host.className = 'verdict-banner p-full';
       $('vb-title').textContent = '시장 판정 데이터 없음';
-      $('vb-sub').textContent = 'signals.json에 market_signals가 없어 시장 판정을 표시할 수 없습니다.';
+      $('vb-sub').textContent = 'signals.json에 v3.3 market_signals가 없어 시장 판정을 표시할 수 없습니다.';
       $('vb-unit').textContent = '–';
       $('vb-cap').textContent = '권장 상한 유닛';
-      $('vb-lights').innerHTML = '';
+      $('vb-evidence').hidden = true;
+      $('vb-evidence').textContent = '';
       $('vb-ladder').innerHTML = '';
+      $('vb-ref').textContent = '';
       return;
     }
-    const long_ = ms.long;
-    const short_ = ms.short;
-    const ls = long_.status === 'green' || long_.status === 'yellow' || long_.status === 'red' ? long_.status : 'yellow';
-    const ss = short_.status === 'green' || short_.status === 'yellow' || short_.status === 'red' ? short_.status : 'yellow';
     const emoji = { green: '🟢', yellow: '🟡', red: '🔴' };
-    const statusLabel = { green: '양호', yellow: '주의', red: '매우주의' };
-    const unitVal = isNum(ms.recommended_units) ? Number(ms.recommended_units) : null;
-    const unitLabel = ms.units_label || (unitVal !== null ? unitVal + '유닛' : '데이터 없음');
+    const labelFallback = { green: '정상 진입', yellow: '혼조 · 관망', red: '현금 휴식' };
+    const cls = mstat === 'green' ? 'v-ok' : (mstat === 'red' ? 'v-bad' : 'v-warn');
+    const label = ms.label || labelFallback[mstat];
+    const unitShort = ms.units_short || (isNum(ms.recommended_units) ? String(Number(ms.recommended_units)) : '–');
+    const unitLabel = ms.units_label || (isNum(ms.recommended_units) ? Number(ms.recommended_units) + '유닛' : '데이터 없음');
     const exposure = ms.exposure_label || '데이터 없음';
+    const ref = ms.reference && typeof ms.reference === 'object' ? ms.reference : {};
+    const refTxt = ref.text || (isNum(ref.spy_dist_days) ? ('분산일 ' + Number(ref.spy_dist_days) + '회 · 참고 온도계 · 차단 X') : '');
 
-    let activeStep;
-    if (ls === 'red' && ss === 'red') activeStep = 3;
-    else if (ls === 'red' || ss === 'red') activeStep = 2;
-    else if (ls === 'green' && ss === 'green') activeStep = 0;
-    else activeStep = 1;
-
-    let cls, advice;
-    if (activeStep === 0) { cls = 'v-ok'; advice = '본격 진입 구간 · 상한 안에서 규칙대로'; }
-    else if (activeStep === 3) { cls = 'v-bad'; advice = '신규 진입 중단 · 현금 대기'; }
-    else if (activeStep === 2) { cls = 'v-warn'; advice = '소량만 · 관망 우선'; }
-    else { cls = 'v-warn'; advice = '가볍게 · 상한 안에서만'; }
     host.className = 'verdict-banner p-full ' + cls;
+    $('vb-title').textContent = emoji[mstat] + ' ' + label;
+    $('vb-sub').textContent = (ms.detail ? ms.detail + ' — ' : '') + (ms.advice || ('권장 상한 ' + unitLabel + ' · ' + exposure));
+    $('vb-unit').textContent = unitShort;
+    $('vb-cap').textContent = unitLabel + ' · ' + exposure;
 
-    $('vb-title').textContent = ms.summary || ('장기 신호등 ' + statusLabel[ls] + ' · 단기 신호등 ' + statusLabel[ss] + ' → ' + unitLabel + ' (노출 ' + exposure + ')');
-    $('vb-sub').textContent = '권장 상한 ' + unitLabel + ' · 노출 ' + exposure + ' — ' + advice;
-    $('vb-unit').textContent = unitVal !== null ? String(unitVal) : '–';
-    $('vb-cap').textContent = unitLabel + ' · 노출 ' + exposure;
-
-    const lights = [
-      { k: '장기 신호등', s: long_, st: ls },
-      { k: '단기 신호등', s: short_, st: ss }
-    ].map(function (x) {
-      return '<div class="vb-light lt-' + x.st + '">'
-        + '<div class="lt-k">' + escapeHtml(x.k) + '</div>'
-        + '<div class="lt-v">' + emoji[x.st] + ' ' + escapeHtml(x.s.label || statusLabel[x.st]) + '</div>'
-        + '<div class="lt-d">' + escapeHtml(x.s.detail || '상세 데이터 없음') + '</div>'
-        + '</div>';
-    }).join('');
-    $('vb-lights').innerHTML = lights;
+    const ev = $('vb-evidence');
+    if (ev) {
+      if (ms.evidence) {
+        ev.innerHTML = '<b>현재 장 근거</b>' + escapeHtml(String(ms.evidence));
+        ev.hidden = false;
+      } else {
+        ev.hidden = true;
+        ev.textContent = '';
+      }
+    }
+    $('vb-ref').textContent = refTxt;
 
     const steps = [
-      { cls: 'ok', b: '5유닛 · 80~100%', t: '장기 🟢 + 단기 🟢' },
-      { cls: 'warn', b: '3유닛 · 40~60%', t: '장기 🟢/🟡 + 단기 🟢/🟡' },
-      { cls: 'warn', b: '1~2유닛 · 0~25%', t: '장기 🟢/🟡+단기 🔴 · 장기 🔴+단기 🟢/🟡' },
-      { cls: 'bad', b: '0유닛 · 현금 100%', t: '장기 🔴 + 단기 🔴' }
+      { st: 'green', cls: 'ok', title: '🟢 정상 진입', b: '최대 5유닛 · 노출 80~100%', t: 'SPY > 200일선 AND QQQ > 200일선' },
+      { st: 'yellow', cls: 'warn', title: '🟡 혼조 · 관망', b: '0~1유닛 · 현금 우선', t: 'SPY > 200일선 AND QQQ ≤ 200일선 · 17년 승률 14.3% · −0.51R' },
+      { st: 'red', cls: 'bad', title: '🔴 현금 휴식', b: '0유닛 · 현금 100%', t: 'SPY ≤ 200일선' }
     ];
-    $('vb-ladder').innerHTML = steps.map(function (st, idx) {
-      return '<div class="vb-step ' + st.cls + (idx === activeStep ? ' on' : '') + '">'
-        + '<b>' + st.b + '</b>' + st.t + '</div>';
+    $('vb-ladder').innerHTML = steps.map(function (st) {
+      return '<div class="vb-step ' + st.cls + (st.st === mstat ? ' on' : '') + '">'
+        + '<b>' + st.title + '</b><span class="st-t">' + st.b + '</span><span class="st-t">' + st.t + '</span></div>';
     }).join('');
   }
 
-  function gradeOf(s) {
-    if (s.grade === 'A' || s.grade === 'B' || s.grade === 'C' || s.grade === 'D') return s.grade;
-    if (s.status === 'BUY_SIGNAL') return 'B';
-    if (s.status === 'STAGE2_WAIT') return 'C';
-    return 'D';
+  function signalStateOf(s) {
+    if (s && (s.signal_state === 'BUY' || s.signal_state === 'WAIT' || s.signal_state === 'PASS')) return s.signal_state;
+    if (s && SIGNAL_STATE_OF[s.status]) return SIGNAL_STATE_OF[s.status];
+    return 'PASS';
   }
 
-  function gradeCountsOf(data) {
-    const c = data.counts_by_grade;
+  function signalLabelOf(s) {
+    if (s && s.signal_label) return String(s.signal_label);
+    return SIGNAL_LABEL_OF[signalStateOf(s)] || '패스';
+  }
+
+  function signalCountsOf(data) {
+    const c = data.counts_by_signal;
     if (c && typeof c === 'object') {
-      return { A: Number(c.A) || 0, B: Number(c.B) || 0, C: Number(c.C) || 0, D: Number(c.D) || 0 };
+      return { BUY: Number(c.BUY) || 0, WAIT: Number(c.WAIT) || 0, PASS: Number(c.PASS) || 0 };
     }
-    const out = { A: 0, B: 0, C: 0, D: 0 };
+    const out = { BUY: 0, WAIT: 0, PASS: 0 };
     (data.signals || []).forEach(function (s) {
-      const g = gradeOf(s);
-      if (out[g] !== undefined) out[g] += 1;
+      const st = signalStateOf(s);
+      if (out[st] !== undefined) out[st] += 1;
     });
     return out;
   }
 
-  function renderGradeSummary(data) {
+  function renderSignalSummary(data) {
     const host = $('sig-grade-summary');
     if (!host) return;
-    const gc = gradeCountsOf(data);
-    const defs = [
-      { g: 'A', tag: '최우선' }, { g: 'B', tag: '조건부' }, { g: 'C', tag: '대기' }, { g: 'D', tag: '패스' }
-    ];
-    host.innerHTML = defs.map(function (d) {
-      const on = sigFilter === ('G:' + d.g);
-      return '<button type="button" class="gchip g-' + d.g + (gc[d.g] === 0 ? ' zero' : '') + (on ? ' active' : '')
-        + '" data-grade="' + d.g + '" aria-label="' + d.g + '급 ' + gc[d.g] + '개 · 눌러서 필터">'
-        + '<span class="gc-grade">' + d.g + '급</span>'
-        + '<span class="gc-count">' + gc[d.g] + '</span>'
-        + '<span class="gc-tag">' + d.tag + '</span></button>';
+    const sc = signalCountsOf(data);
+    host.innerHTML = SIGNAL_STATE_DEFS.map(function (d) {
+      const on = sigFilter === ('S:' + d.st);
+      return '<button type="button" class="gchip ' + d.cls + (sc[d.st] === 0 ? ' zero' : '') + (on ? ' active' : '')
+        + '" data-state="' + d.st + '" aria-label="' + d.label + ' ' + sc[d.st] + '개 · 눌러서 필터">'
+        + '<span class="gc-grade">' + d.label + '</span>'
+        + '<span class="gc-count">' + sc[d.st] + '</span></button>';
     }).join('');
   }
 
-  function gatesHTML(s) {
+  /* 5관문은 진입·등급을 막지 않는 작은 회색 참고 지표 칩으로만 표시 */
+  function refGatesHTML(s) {
     const checks = s.a_checks;
-    if (!checks || typeof checks !== 'object') {
-      return '<div class="sig-gates"><span class="gate-score">5관문 데이터 없음</span></div>';
-    }
-    let html = '<div class="sig-gates" aria-label="5관문 체크">'
-      + '<span class="gate-score">5관문 ' + (isNum(s.a_score) ? Number(s.a_score) : '–') + '/5</span>';
+    if (!checks || typeof checks !== 'object') return '';
+    let html = '<div class="ref-gates" aria-label="참고 지표">'
+      + '<span class="ref-k">참고 지표</span>'
+      + '<span class="ref-chip"><span class="rk">5관문</span>' + (isNum(s.a_score) ? Number(s.a_score) : '–') + '/5</span>';
     GATE_DEFS.forEach(function (g) {
       const v = checks[g.key];
-      const cls = v === true ? 'pass' : (v === false ? 'fail' : 'unknown');
       const mark = v === true ? '✓' : (v === false ? '✕' : '–');
-      const tip = g.label + ': ' + (v === true ? '통과' : (v === false ? '미달' : '데이터 없음'));
-      html += '<span class="gate-chip ' + cls + '" title="' + escapeHtml(tip) + '"><span class="gk">' + mark + '</span>' + g.label + '</span>';
+      const tip = g.label + ': ' + (v === true ? '통과' : (v === false ? '미달' : '데이터 없음')) + ' · 참고용 (진입·등급 차단 X)';
+      html += '<span class="ref-chip" title="' + escapeHtml(tip) + '"><span class="rk">' + mark + '</span>' + g.label + '</span>';
     });
     html += '</div>';
     return html;
@@ -4088,12 +4081,11 @@
     const fixed = s.levels_fixed8 || {};
     const atr = s.levels_atr15 || {};
     const statusCls = SIGNAL_STATUS_CLASS[s.status] || 'info';
-    const grade = gradeOf(s);
-    const glParts = String(s.grade_label || '').split(' · ');
-    const gradeShort = (glParts[0] || (grade + '급'));
-    const gradeTag = glParts[1] || GRADE_TAG[grade] || '';
+    const state = signalStateOf(s);
+    const sigLabel = signalLabelOf(s);
+    const sigNote = s.signal_note ? String(s.signal_note) : '';
     const reasonTxt = s.grade_reason ? String(s.grade_reason) : '사유 데이터 없음';
-    const gradeCls = (s.status === 'BUY_SIGNAL' ? ' st-buy' : '') + ' grade-' + grade;
+    const cardCls = (s.status === 'BUY_SIGNAL' ? ' st-buy' : '') + ' s-' + state;
     const toBrk = isNum(s.to_breakout_pct) ? Number(s.to_breakout_pct) : null;
 
     let brkVal, brkCls, brkSub;
@@ -4153,20 +4145,23 @@
     const t6Pct = isNum(lv.target_6r_pct) ? ('+' + Number(lv.target_6r_pct).toFixed(1) + '%') : '데이터 없음';
     const asOfTxt = s.as_of ? (escapeHtml(s.as_of) + ' 종가') : '기준일 데이터 없음';
 
-    return '<article class="sig-card' + gradeCls + '" data-ticker="' + escapeHtml(ticker) + '" data-grade="' + grade + '">'
+    const notePill = sigNote ? ('<span class="pill warn sig-status">' + escapeHtml(sigNote) + '</span>') : '';
+    const subPill = state === 'PASS' ? ('<span class="pill ' + statusCls + ' sig-status">' + escapeHtml(s.status_label || '-') + '</span>') : '';
+    return '<article class="sig-card' + cardCls + '" data-ticker="' + escapeHtml(ticker) + '" data-state="' + state + '">'
       + '<div class="sig-head">'
       +   '<div class="sig-id"><div class="sig-ticker">' + escapeHtml(baseName) + '</div>'
       +   '<div class="sig-name">' + escapeHtml(s.name || '-') + ' · ' + escapeHtml(s.group_label || '-') + ' · ' + asOfTxt + '</div></div>'
       +   '<div class="sig-head-right">'
-      +     '<span class="grade-badge g-' + grade + '" title="' + escapeHtml(s.grade_label || (grade + '급')) + '">' + escapeHtml(gradeShort) + '</span>'
-      +     '<span class="pill ' + statusCls + ' sig-status">' + escapeHtml(s.status_label || '-') + '</span>'
+      +     '<span class="grade-badge s-' + state + '" title="' + escapeHtml(sigLabel + (sigNote ? ' · ' + sigNote : '')) + '">' + escapeHtml(sigLabel) + '</span>'
+      +     notePill
+      +     subPill
       +   '</div>'
       + '</div>'
-      + '<div class="sig-reason r-' + grade + '"><span class="gr-tag">' + escapeHtml(gradeTag) + '</span><span>' + escapeHtml(reasonTxt) + '</span></div>'
+      + '<div class="sig-reason r-' + state + '"><span class="gr-tag">근거</span><span>' + escapeHtml(reasonTxt) + '</span></div>'
       + '<div class="sig-price-row"><div class="sig-price">' + fmtSigPrice(s.price, cur) + '</div>' + chgHtml + '</div>'
       + sigBadgesHTML(s)
-      + gatesHTML(s)
       + chartHTML
+      + refGatesHTML(s)
       + '<div class="sig-metrics">'
       +   '<div class="sig-metric"><div class="k">20일 고가 돌파</div><div class="v ' + brkCls + '">' + brkVal + '</div><div class="s">' + brkSub + '</div></div>'
       +   '<div class="sig-metric"><div class="k">50일선 거리</div><div class="v ' + sigPctClass(s.dist_ma50_pct) + '">' + fmtSigPct(s.dist_ma50_pct) + '</div><div class="s">50일선 ' + fmtSigPrice(s.sma50, cur) + '</div></div>'
@@ -4212,13 +4207,13 @@
     const all = SIGNALS_DATA.signals || [];
     const list = all.filter(function (s) {
       if (sigFilter === 'all') return true;
-      if (sigFilter.indexOf('G:') === 0) return gradeOf(s) === sigFilter.slice(2);
+      if (sigFilter.indexOf('S:') === 0) return signalStateOf(s) === sigFilter.slice(2);
       if (sigFilter === 'BUY_SIGNAL') return s.status === 'BUY_SIGNAL';
       return s.group === sigFilter;
     }).slice().sort(function (a, b) {
-      const ga = GRADE_RANK[gradeOf(a)] === undefined ? 9 : GRADE_RANK[gradeOf(a)];
-      const gb = GRADE_RANK[gradeOf(b)] === undefined ? 9 : GRADE_RANK[gradeOf(b)];
-      if (ga !== gb) return ga - gb;
+      const sa = SIGNAL_STATE_RANK[signalStateOf(a)] === undefined ? 9 : SIGNAL_STATE_RANK[signalStateOf(a)];
+      const sb = SIGNAL_STATE_RANK[signalStateOf(b)] === undefined ? 9 : SIGNAL_STATE_RANK[signalStateOf(b)];
+      if (sa !== sb) return sa - sb;
       const ra = (SIGNAL_STATUS_RANK[a.status] === undefined ? 9 : SIGNAL_STATUS_RANK[a.status]);
       const rb = (SIGNAL_STATUS_RANK[b.status] === undefined ? 9 : SIGNAL_STATUS_RANK[b.status]);
       if (ra !== rb) return ra - rb;
@@ -4231,8 +4226,8 @@
       empty.hidden = false;
       $('sig-empty-title').textContent = '조건에 맞는 신호가 없어요';
       $('sig-empty-text').textContent = sigFilter === 'BUY_SIGNAL'
-        ? '오늘은 20일 고가를 돌파한 종목이 없습니다. 다른 필터에서 상승 대기 종목을 확인해 보세요.'
-        : (sigFilter.indexOf('G:') === 0 ? '이 등급에 해당하는 종목이 없습니다. 다른 등급을 확인해 보세요.' : '다른 필터를 선택해 보세요.');
+        ? '오늘은 20일 고가를 돌파한 진입 후보가 없습니다. 돌파 대기 종목을 확인해 보세요.'
+        : (sigFilter.indexOf('S:') === 0 ? '이 상태에 해당하는 종목이 없습니다. 다른 상태를 확인해 보세요.' : '다른 필터를 선택해 보세요.');
       return;
     }
     empty.hidden = true;
@@ -4250,10 +4245,11 @@
     const wait = Number(counts.STAGE2_WAIT) || 0;
     const caution = Number(counts.CAUTION_MA50) || 0;
     const bear = Number(counts.BEAR_SKIP) || 0;
-    $('sig-hero-label').textContent = data.strategy || '추세전략 · 3R 돌파 신호 (v3.2)';
+    const sc = signalCountsOf(data);
+    $('sig-hero-label').textContent = data.strategy || '추세전략 · 3R 돌파 신호 (v3.3)';
     const hb = $('sig-hero-badge');
     hb.className = 'hero-badge ' + (buy > 0 ? 'ok' : 'warn');
-    hb.textContent = '돌파 ' + buy + '개 · 대기 ' + wait + '개';
+    hb.textContent = '진입 후보 ' + sc.BUY + ' · 돌파 대기 ' + sc.WAIT;
     $('sig-buy-count').textContent = String(buy);
 
     // 정직한 기준일 표시: 미국/한국 종가 날짜를 각각 분리
@@ -4292,10 +4288,11 @@
     });
     const asOfNote = data.latest_us_date ? ('미국 ' + data.latest_us_date + ' 종가 기준') : '';
     $('sig-hero-note').textContent = (parts.length ? parts.join(' · ') + ' — ' : '')
-      + '돌파 ' + buy + ' · 상승 대기 ' + wait + ' · 50일선 이탈 ' + caution + ' · 관망 ' + bear
-      + (asOfNote ? ' · ' + asOfNote : '') + '. 등급과 시장 판정은 기계적 규칙으로만 계산합니다.';
+      + '진입 후보 ' + sc.BUY + ' · 돌파 대기 ' + sc.WAIT + ' · 패스 ' + sc.PASS
+      + ' (50일선 이탈 ' + caution + ' · 관망 ' + bear + ')'
+      + (asOfNote ? ' · ' + asOfNote : '') + '. 5관문은 참고 지표로만 표시합니다.';
     renderVerdict(data);
-    renderGradeSummary(data);
+    renderSignalSummary(data);
     renderMarket(data);
     renderSignalList();
   }
@@ -4377,26 +4374,26 @@
 
   function applySigFilter(f) {
     sigFilter = f;
-    Array.prototype.forEach.call(document.querySelectorAll('#sig-filters .chip, #sig-grade-filters .chip'), function (x) {
+    Array.prototype.forEach.call(document.querySelectorAll('#sig-filters .chip'), function (x) {
       x.classList.toggle('active', x.dataset.sigFilter === f);
     });
     Array.prototype.forEach.call(document.querySelectorAll('#sig-grade-summary .gchip'), function (x) {
-      x.classList.toggle('active', ('G:' + x.dataset.grade) === f);
+      x.classList.toggle('active', ('S:' + x.dataset.state) === f);
     });
     renderSignalList();
   }
 
   $('btn-sig-refresh').addEventListener('click', function () { loadSignals(true); });
   $('btn-sig-empty-retry').addEventListener('click', function () { loadSignals(true); });
-  Array.prototype.forEach.call(document.querySelectorAll('#sig-filters .chip, #sig-grade-filters .chip'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('#sig-filters .chip'), function (b) {
     b.addEventListener('click', function () { applySigFilter(b.dataset.sigFilter); });
   });
-  const gradeSummaryHost = $('sig-grade-summary');
-  if (gradeSummaryHost) {
-    gradeSummaryHost.addEventListener('click', function (ev) {
-      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-grade]') : null;
+  const signalSummaryHost = $('sig-grade-summary');
+  if (signalSummaryHost) {
+    signalSummaryHost.addEventListener('click', function (ev) {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-state]') : null;
       if (!btn) return;
-      const f = 'G:' + btn.dataset.grade;
+      const f = 'S:' + btn.dataset.state;
       applySigFilter(sigFilter === f ? 'all' : f);
     });
   }
