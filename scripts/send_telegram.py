@@ -33,6 +33,22 @@ def fmt_usd(v: float | None) -> str:
 
 
 def market_banner_and_unit(data: dict) -> tuple[str, int, str]:
+    # v3.2: 장기/단기 이중 신호등 + 권장 상한 유닛/노출%
+    ms = data.get("market_signals")
+    if isinstance(ms, dict) and isinstance(ms.get("long"), dict) and isinstance(ms.get("short"), dict):
+        long_ = ms["long"]
+        short_ = ms["short"]
+        emoji = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
+        le = emoji.get(long_.get("status"), "🟡")
+        se = emoji.get(short_.get("status"), "🟡")
+        units_max = int(ms.get("recommended_units") or 0)
+        units_label = ms.get("units_label") or f"{units_max}유닛"
+        exposure = ms.get("exposure_label") or "-"
+        banner = f"장기 {le} {long_.get('label', '')} · 단기 {se} {short_.get('label', '')}"
+        note = (f"권장 상한 {units_label} · 노출 {exposure} "
+                f"({long_.get('detail', '')} / {short_.get('detail', '')})")
+        return banner, units_max, note
+
     market_map = {m["ticker"]: m for m in data.get("market", [])}
     spy = market_map.get("SPY")
     qqq = market_map.get("QQQ")
@@ -58,7 +74,7 @@ def market_banner_and_unit(data: dict) -> tuple[str, int, str]:
 def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: str) -> str:
     now_kst = datetime.now(KST)
     wd = "월화수목금토일"[now_kst.weekday()]
-    as_of = data.get("latest_trading_date", "-")
+    as_of = data.get("latest_us_date") or data.get("latest_trading_date", "-")
     counts = data.get("counts", {})
     signals = data.get("signals", [])
     market_map = {m["ticker"]: m for m in data.get("market", [])}
@@ -77,6 +93,18 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
         f"🚦 시장 판정: {banner}",
         f"{unit_note}",
         f"37종목: 돌파 {counts.get('BUY_SIGNAL', 0)} · 대기 {counts.get('STAGE2_WAIT', 0)} · 이탈 {counts.get('CAUTION_MA50', 0)} · 관망 {counts.get('BEAR_SKIP', 0)}",
+    ]
+    cbg = data.get("counts_by_grade")
+    if isinstance(cbg, dict):
+        lines.append(f"등급: A급 {cbg.get('A', 0)} · B급 {cbg.get('B', 0)} · C급 {cbg.get('C', 0)} · D급 {cbg.get('D', 0)}")
+    if data.get("latest_us_date") or data.get("latest_kr_date"):
+        dparts = []
+        if data.get("latest_us_date"):
+            dparts.append(f"미국 {data['latest_us_date']} 종가")
+        if data.get("latest_kr_date"):
+            dparts.append(f"한국 {data['latest_kr_date']} 종가")
+        lines.append("기준일: " + " · ".join(dparts) + (" · 데이터 검증됨" if data.get("data_verified") else ""))
+    lines += [
         "",
         "📊 지수 온도계",
     ]
@@ -112,7 +140,14 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
             vol_tag = f" 🔥거래량 {vr:.2f}x" if s.get("vol_surge") else (f" · 거래량 {vr:.2f}x" if vr is not None else "")
             h52_tag = " · 52주고가돌파!" if s.get("breakout_52w") else ""
             near52 = (s.get("to_high52w_pct") is not None and s["to_high52w_pct"] <= 10.0) or s.get("breakout_52w")
-            grade = "A급" if (spy_ok and qqq_ok and spy_dd_ok and near52 and s.get("vol_surge")) else "B급"
+            g_field = s.get("grade")
+            if g_field in ("A", "B"):
+                grade = g_field + "급"
+            else:
+                grade = "A급" if (spy_ok and qqq_ok and spy_dd_ok and near52 and s.get("vol_surge")) else "B급"
+            warn_tag = " ⚠️ 중복 테마 주의" if s.get("cluster_warning") else ""
+            reason = s.get("grade_reason")
+            reason_line = f"\n  사유: {reason}" if reason else ""
 
             qty_str = ""
             if rec_unit > 0 and lv.get("r_per_share"):
@@ -122,7 +157,8 @@ def build_message(data: dict, account_usd: float, base_r_pct: float, app_url: st
                     qty_str = f"\n  ${account_usd:,.0f}·{rec_unit}유닛(${unit_risk_usd:,.0f}): {qty}주 (${invest:,.0f})"
 
             lines.append(
-                f"· [{grade}] {s['ticker']} {fmt_usd(s['price'])}{vol_tag}{h52_tag}\n"
+                f"· [{grade}] {s['ticker']} {fmt_usd(s['price'])}{vol_tag}{h52_tag}{warn_tag}"
+                f"{reason_line}\n"
                 f"  손절 -{lv['stop_pct']:.1f}% ({fmt_usd(lv['stop_price'])}) · +3R {fmt_usd(lv['target_3r'])} · +6R {fmt_usd(lv['target_6r'])}"
                 f"{qty_str}"
             )
