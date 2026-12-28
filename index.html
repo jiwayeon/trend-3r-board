@@ -1571,7 +1571,7 @@
       </div>
     </div>
 
-    <p class="footer-note p-full">추세전략 · 3R 돌파 신호 v3.2 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
+    <p class="footer-note p-full"><span id="foot-data-note"></span><br>추세전략 · 3R 돌파 신호 v3.2 · 이 보드는 개인 매매 규칙 점검용 도구이며 투자 권유가 아닙니다. 모든 투자 판단과 손익의 책임은 본인에게 있습니다.</p>
   </section>
 </div>
 
@@ -4278,6 +4278,11 @@
         vp.className = 'verify-pill warn';
         vp.textContent = '⚠ 데이터 검증 표시 없음';
       }
+    }
+    const footNote = $('foot-data-note');
+    if (footNote) {
+      footNote.textContent = '기준: ' + dateLine + ' · 갱신 ' + (gen ? gen.slice(0, 16) + ' KST' : '데이터 없음')
+        + (data.data_verified === true ? ' · 데이터 검증됨(가격·지표 무결성 확인)' : ' · 데이터 검증 표시 없음');
     }
 
     const parts = (data.market || []).map(function (m) {
